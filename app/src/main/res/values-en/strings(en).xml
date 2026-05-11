@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">My Application</string>
+    <string name="Email">Email</string>
+    <string name="PlaceholderEmail">Enter your email</string>
+    <string name="PasswordLabel">Password</string>
+    <string name="LogInButton">Log In</string>
+    <string name="registerPrompt"><![CDATA[<u>Don\'t have an account? Register </u>]]></string>
+
+    <string name="logoContentDescription">Logo</string>
+
+    <string name="nameLabel">NAME</string>
+    <string name="surnameOneLabel">SURNAME 1</string>
+    <string name="surnameSecondLabel">USERNAME</string>
+    <string name="emailRegisterLabel">EMAIL</string>
+    <string name="residenceCityLabel">RESIDENCE CITY</string>
+    <string name="postalCode">POSTAL CODE</string>
+    <string name="birthDate">BIRTH DATE</string>
+    <string name="heihgLabel">HEIGHT (meters)</string>
+    <string name="weightLabel">WEIGHT (kg)</string>
+    <string name="experienceLabel">EXPERIENCE LEVEL</string>
+    <string name="goalLabel">GOALS</string>
+    <string name="passwordLabelTwo">PASSWORD</string>
+    <string name="registerButton">REGISTER</string>
+    <string name="dayBirthHint">DD</string>
+    <string name="dayMonthHint">MM</string>
+    <string name="dayYearHint">YYYY</string>
+
+    <string name="startWorkoutBtn">START WORKOUT</string>
+    <string name="workHistory">Training history</string>
+    <string name="workHistoryExplanation">Look here at the history of your last workouts</string>
+    <string name="graphicsTitle">Graphs of your workouts</string>
+    <string name="graphicsExplanation">Here you will be able to see your progress regarding the dates you choose</string>
+
+    <string name="workoutNameLabel">WORKOUT NAME</string>
+    <string name="setRegisterBtn">REGISTER SET</string>
+    <string name="sensesLabel">FEELINGS/DESCRIPTION OF THE TRAINING</string>
+    <string name="saveWorkoutLabel">SAVE WORKOUT</string>
+
+    <string name="exerciseNameLabel">EXERCISE NAME</string>
+    <string name="weightExerciseLabel">WEIGHT</string>
+    <string name="repetitionsExerciseLabel">REPETITIONS</string>
+    <string name="timeExerciseLabel">TIME</string>
+    <string name="recoveryExerciseLabel">RECOVERY</string>
+    <string name="addExerciseBtn">SAVE</string>
+
+    <string name="historyWorkoutTitle">WORKOUT HISTORY</string>
+
+    <string name="lastWorkouts">Last workouts:</string>
+
+    <string name="eventsTitle">EVENTS</string>
+    <string name="createEvent">Create events</string>
+
+    <string name="createEventTitleForm">CREATE EVENT</string>
+    <string name="nameEvent">EVENT NAME</string>
+    <string name="eventDescription">EVENT DESCRIPTION</string>
+    <string name="dateEvent">DATE</string>
+    <string name="dayEventHint">DD</string>
+    <string name="monthEventHint">MM</string>
+    <string name="yearEventHint">YYYY</string>
+    <string name="hourEvent">TIME</string>
+    <string name="cityEvent">CITY/ZONE</string>
+    <string name="shortDescription">SHORT DESCRIPTION</string>
+    <string name="extendedDescription">EXTENDED DESCRIPTION</string>
+    <string name="crateEventBtn">CREATE EVENT</string>
+    <string name="maxParticipantesLabel">MAX PARTICIPANTS</string>
+
+</resources>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:padding="8dp">
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:focusable="true"
+        android:id="@+id/workoutItem"
+        app:cardCornerRadius="10dp"
+        app:cardElevation="10dp"
+        app:cardBackgroundColor="@color/white"
+        android:clickable="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/titleWorkout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Nombre del entreno"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/ivEditWorkout"
+                android:layout_marginEnd="10dp" />
+
+            <TextView
+                android:id="@+id/workoutDescription"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Sensaciones/Descripción del entreno"
+                android:textSize="16sp"
+                android:textStyle="normal"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/titleWorkout"
+                app:layout_constraintEnd_toStartOf="@+id/ivEditWorkout"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="10dp"
+                android:textColor="#757575" />
+
+            <TextView
+                android:id="@+id/numberSeries"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Num. series"
+                android:textSize="16sp"
+                android:textStyle="normal"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/workoutDescription"
+                android:layout_marginTop="5dp"
+                android:textColor="#757575" />
+
+            <TextView
+                android:id="@+id/tiempoEntreno"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tiempo empleado"
+                android:textSize="16sp"
+                android:textStyle="normal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/workoutDescription"
+                android:layout_marginTop="5dp"
+                android:layout_marginStart="15dp"
+                android:textColor="#757575" />
+
+            <ImageView
+                android:id="@+id/ivDeleteWorkout"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                app:srcCompat="@android:drawable/ic_menu_delete"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="#FF5252" />
+
+            <ImageView
+                android:id="@+id/ivStarWorkout"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                app:srcCompat="@android:drawable/btn_star"
+                app:layout_constraintEnd_toStartOf="@+id/ivDeleteWorkout"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginEnd="8dp" />
+
+            <ImageView
+                android:id="@+id/ivEditWorkout"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                app:srcCompat="@android:drawable/ic_menu_edit"
+                app:layout_constraintEnd_toStartOf="@+id/ivStarWorkout"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginEnd="8dp"
+                app:tint="#353535" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

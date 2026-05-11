@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">My Application</string>
+    <string name="Email">Email</string>
+    <string name="PlaceholderEmail">Ingresa tu email</string>
+    <string name="PasswordLabel">Contraseña</string>
+    <string name="LogInButton">Iniciar sesión</string>
+    <string name="registerPrompt"><u>¿No tienes cuenta? Registrate</u></string>
+
+    <string name="logoContentDescription">LogoIngles</string>
+
+    <string name="nameLabel">NOMBRE</string>
+    <string name="surnameOneLabel">APELLIDO 1</string>
+    <string name="surnameSecondLabel">USERNAME</string>
+    <string name="emailRegisterLabel">EMAIL</string>
+    <string name="residenceCityLabel">CIUDAD DE RESIDENCIA</string>
+    <string name="postalCode">CODIGO POSTAL</string>
+    <string name="birthDate">FECHA DE NACIMIENTO</string>
+    <string name="heihgLabel">ESTATURA (metros)</string>
+    <string name="weightLabel">PESO (kg)</string>
+    <string name="experienceLabel">NIVEL DE EXPERIENCIA</string>
+    <string name="goalLabel">OBJETIVOS</string>
+    <string name="passwordLabelTwo">CONTRASEÑA</string>
+    <string name="registerButton">REGISTRARSE</string>
+    <string name="dayBirthHint">DD</string>
+    <string name="dayMonthHint">MM</string>
+    <string name="dayYearHint">YYYY</string>
+
+    <string name="startWorkoutBtn">EMPEZAR ENTRENAMIENTO</string>
+    <string name="workHistory">Historial de entrenamientos</string>
+    <string name="workHistoryExplanation">Mira aquí el historial de tus últimos entrenamientos</string>
+    <string name="graphicsTitle">Gráficas de tus entrenamientos</string>
+    <string name="graphicsExplanation">Aquí podrás ver tu progreso respecto a las fechas que elijas</string>
+
+    <string name="workoutNameLabel">NOMBRE DEL ENTRENAMIENTO</string>
+    <string name="setRegisterBtn">REGISTRAR SERIE</string>
+    <string name="sensesLabel">SENSACIONES/DESCRIPCIÓN DEL ENTRENAMIENTO</string>
+    <string name="saveWorkoutLabel">GUARDAR ENTRENAMIENTO</string>
+
+    <string name="exerciseNameLabel">NOMBRE DEL EJERCICIO</string>
+    <string name="weightExerciseLabel">PESO</string>
+    <string name="repetitionsExerciseLabel">REPETICIONES</string>
+    <string name="timeExerciseLabel">TIEMPO</string>
+    <string name="recoveryExerciseLabel">RECUPERACIÓN (segundos)</string>
+    <string name="addExerciseBtn">GUARDAR</string>
+
+    <string name="historyWorkoutTitle">HISTORIAL DE ENTRENAMIENTOS</string>
+
+    <string name="lastWorkouts">Últimos entrenamientos:</string>
+
+    <string name="eventsTitle">EVENTOS</string>
+    <string name="createEvent">Crear evento</string>
+
+    <string name="createEventTitleForm">CREAR EVENTO</string>
+    <string name="nameEvent">NOMBRE DEL EVENTO</string>
+    <string name="eventDescription">DESCRIPCIÓN DEL EVENTO</string>
+    <string name="dateEvent">FECHA</string>
+    <string name="dayEventHint">DD</string>
+    <string name="monthEventHint">MM</string>
+    <string name="yearEventHint">YYYY</string>
+    <string name="hourEvent">HORA</string>
+    <string name="cityEvent">CIUDAD/ZONA</string>
+    <string name="shortDescription">BREVE DESCRIPCIÓN</string>
+    <string name="extendedDescription">DESCRIPCIÓN COMPLETA</string>
+    <string name="crateEventBtn">CREAR EVENTO</string>
+    <string name="maxParticipantesLabel">MAXIMOS PARTICIPANTES</string>
+
+
+    
+</resources>
