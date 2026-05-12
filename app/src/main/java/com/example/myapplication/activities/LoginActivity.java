@@ -1,6 +1,5 @@
 package com.example.myapplication.activities;
 
-import android.content.ContentValues;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
@@ -9,26 +8,23 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.myapplication.R;
-//import com.example.myapplication.MainActivity;
 import com.example.myapplication.manager.AuthManager;
-import com.example.myapplication.database.DatabaseHelper;
-import com.example.myapplication.dao.UsuarioDAO;
+import com.example.myapplication.models.Usuario;
+import com.example.myapplication.network.RetrofitClient;
+import com.example.myapplication.network.UserApi;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
-import com.password4j.Password;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import java.util.Objects;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class LoginActivity extends AppCompatActivity {
 
-    private static final Logger log = LoggerFactory.getLogger(LoginActivity.class);
-    private TextInputEditText etEmail;
-    private TextInputEditText etPassword;
+    private TextInputEditText etEmail, etPassword;
     private MaterialButton btnLogin;
-    private TextView tvRegisterPrompt;
+    private TextView tvRegister;
+    private UserApi userApi;
     private AuthManager authManager;
 
     @Override
@@ -36,59 +32,68 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        initDependencies();
-        initViews();
-        setupListeners();
-    }
+        authManager = new AuthManager(this);
 
-    private void initDependencies() {
-        DatabaseHelper dbHelper = new DatabaseHelper(this);
-        UsuarioDAO usuarioDAO = new UsuarioDAO(dbHelper);
-        authManager = new AuthManager(usuarioDAO);
+        if (authManager.getCurrentSession() != null) {
+            navigateToHome();
+            return;
+        }
+
+        initViews();
+        setupRetrofit();
+        setupListeners();
     }
 
     private void initViews() {
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
         btnLogin = findViewById(R.id.btnLogin);
-        tvRegisterPrompt = findViewById(R.id.tvRegisterPrompt);
+        tvRegister = findViewById(R.id.tvRegisterPrompt);
     }
 
+    private void setupRetrofit() {
+        userApi = RetrofitClient.getInstance().create(UserApi.class);
+    }
 
     private void setupListeners() {
-        btnLogin.setOnClickListener(v -> {
-            String email = Objects.requireNonNull(etEmail.getText()).toString().trim();
-            String password = Objects.requireNonNull(etPassword.getText()).toString().trim();
-
-            if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Rellena todos los campos", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            try {
-                if (authManager.login(email, password)) {
-                    Toast.makeText(this, "Bienvenido: " + authManager.getCurrentSession().getNombre(), Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(LoginActivity.this, WorkoutMenuActivity.class);
-                    startActivity(intent);
-
-                    overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
-                    finish();
-
-                } else {
-                    Toast.makeText(this, "Email o contraseña incorrectos", Toast.LENGTH_SHORT).show();
-                }
-            } catch (Exception e) {
-
-                Toast.makeText(this, "Error en la autenticación " + e.getMessage(), Toast.LENGTH_LONG).show();
-            }
-        });
-
-        tvRegisterPrompt.setOnClickListener(v -> {
-            Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
-            startActivity(intent);
-
+        btnLogin.setOnClickListener(v -> login());
+        tvRegister.setOnClickListener(v -> {
+            startActivity(new Intent(this, RegisterActivity.class));
             overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
-            finish();
         });
+    }
+
+    private void login() {
+        String email = etEmail.getText() != null ? etEmail.getText().toString().trim() : "";
+        String password = etPassword.getText() != null ? etPassword.getText().toString().trim() : "";
+
+        if (email.isEmpty() || password.isEmpty()) {
+            Toast.makeText(this, "Rellena todos los campos", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        userApi.login(email, password).enqueue(new Callback<Usuario>() {
+            @Override
+            public void onResponse(Call<Usuario> call, Response<Usuario> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    authManager.saveSession(response.body());
+                    Toast.makeText(LoginActivity.this, "Bienvenido " + response.body().getNombre(), Toast.LENGTH_SHORT).show();
+                    navigateToHome();
+                } else {
+                    Toast.makeText(LoginActivity.this, "Credenciales incorrectas", Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<Usuario> call, Throwable t) {
+                Toast.makeText(LoginActivity.this, "Error de conexión: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void navigateToHome() {
+        startActivity(new Intent(this, EventsActivity.class));
+        overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+        finish();
     }
 }

@@ -8,9 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapplication.R;
-import com.example.myapplication.dao.UsuarioDAO;
 import com.example.myapplication.models.Evento;
-import com.example.myapplication.models.Usuario;
 
 import java.util.List;
 
@@ -18,12 +16,10 @@ public class EventoAdapter extends RecyclerView.Adapter<EventoViewHolder> {
 
     private final List<Evento> lista;
     private final EventListener listener;
-    private final UsuarioDAO usuarioDao;
 
-    public EventoAdapter(List<Evento> lista, EventListener listener, UsuarioDAO usuarioDao) {
+    public EventoAdapter(List<Evento> lista, EventListener listener) {
         this.lista = lista;
         this.listener = listener;
-        this.usuarioDao = usuarioDao;
     }
 
     @NonNull
@@ -43,10 +39,10 @@ public class EventoAdapter extends RecyclerView.Adapter<EventoViewHolder> {
         holder.tvParticipantes.setText("Max: " + e.getMaxParticipantes());
         holder.tvLocalizacion.setText(e.getZona());
 
-        // Buscamos el nombre del organizador
-        Usuario organzador = usuarioDao.findById(e.getIdUsuario());
-        if (organzador != null) {
-            holder.tvOrganizador.setText("Org: " + organzador.getNombre());
+        if (e.getNombreOrganizador() != null) {
+            holder.tvOrganizador.setText("Org: " + e.getNombreOrganizador());
+        } else {
+            holder.tvOrganizador.setText("Org: Usuario " + e.getIdUsuario());
         }
 
         holder.itemView.setOnClickListener(v -> listener.onEventClick(holder.getAdapterPosition()));

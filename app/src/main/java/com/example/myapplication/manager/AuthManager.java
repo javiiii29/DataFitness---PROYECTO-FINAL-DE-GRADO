@@ -15,16 +15,13 @@ public class AuthManager {
 
     public void saveSession(Usuario u) {
         currentSession = u;
-        String userJson = new Gson().toJson(u);
-        prefs.edit().putString("user_session", userJson).apply();
+        prefs.edit().putString("user_session", new Gson().toJson(u)).apply();
     }
 
     public Usuario getCurrentSession() {
         if (currentSession == null) {
-            String userJson = prefs.getString("user_session", null);
-            if (userJson != null) {
-                currentSession = new Gson().fromJson(userJson, Usuario.class);
-            }
+            String json = prefs.getString("user_session", null);
+            if (json != null) currentSession = new Gson().fromJson(json, Usuario.class);
         }
         return currentSession;
     }

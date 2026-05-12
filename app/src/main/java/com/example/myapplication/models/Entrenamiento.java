@@ -1,41 +1,53 @@
 package com.example.myapplication.models;
 
+import com.google.gson.annotations.SerializedName;
+
 public class Entrenamiento {
+    @SerializedName("id_entrenamiento")
+    private Integer idEntrenamiento;
+
+    @SerializedName("nombre_entrenamiento")
     private String nombre;
-    private int idEntrenamiento;
-    private int idUsuario;
+
+    @SerializedName("id_usuario")
+    private Integer idUsuario;
+
+    @SerializedName("fecha")
     private String fecha;
+
+    @SerializedName("comentarios")
     private String comentarios;
 
-    public Entrenamiento() {
-    }
+    @SerializedName("num_series")
+    private int numSeries;
 
-    public Entrenamiento(int idUsuario, String fecha, String comentarios) {
-        this.idUsuario = idUsuario;
-        this.fecha = fecha;
-        this.comentarios = comentarios;
+    @SerializedName("tiempo_total")
+    private int tiempoTotal;
+
+    public Entrenamiento() {
     }
 
     public String getNombre() {
         return nombre;
     }
+
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
 
-    public int getIdEntrenamiento() {
+    public Integer getIdEntrenamiento() {
         return idEntrenamiento;
     }
 
-    public void setIdEntrenamiento(int idEntrenamiento) {
+    public void setIdEntrenamiento(Integer idEntrenamiento) {
         this.idEntrenamiento = idEntrenamiento;
     }
 
-    public int getIdUsuario() {
+    public Integer getIdUsuario() {
         return idUsuario;
     }
 
-    public void setIdUsuario(int idUsuario) {
+    public void setIdUsuario(Integer idUsuario) {
         this.idUsuario = idUsuario;
     }
 
@@ -53,5 +65,21 @@ public class Entrenamiento {
 
     public void setComentarios(String comentarios) {
         this.comentarios = comentarios;
+    }
+
+    public int getNumSeries() {
+        return numSeries;
+    }
+
+    public void setNumSeries(int numSeries) {
+        this.numSeries = numSeries;
+    }
+
+    public int getTiempoTotal() {
+        return tiempoTotal;
+    }
+
+    public void setTiempoTotal(int tiempoTotal) {
+        this.tiempoTotal = tiempoTotal;
     }
 }

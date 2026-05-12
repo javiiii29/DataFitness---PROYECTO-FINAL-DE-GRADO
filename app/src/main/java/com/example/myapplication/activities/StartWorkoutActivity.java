@@ -12,19 +12,19 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.myapplication.R;
 import com.example.myapplication.adapters.SerieAdapter;
 import com.example.myapplication.adapters.SerieListener;
-import com.example.myapplication.dao.EntrenamientoDAO;
-import com.example.myapplication.dao.SerieDAO;
-import com.example.myapplication.dao.UsuarioDAO;
-import com.example.myapplication.database.DatabaseHelper;
 import com.example.myapplication.manager.AuthManager;
 import com.example.myapplication.manager.WorkoutManager;
+import com.example.myapplication.models.Entrenamiento;
 import com.example.myapplication.models.Serie;
 import com.example.myapplication.models.Usuario;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 
 public class StartWorkoutActivity extends AppCompatActivity implements SerieListener {
@@ -39,7 +39,6 @@ public class StartWorkoutActivity extends AppCompatActivity implements SerieList
 
     private WorkoutManager workoutManager;
     private AuthManager authManager;
-    private SerieDAO serieDao;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,11 +59,8 @@ public class StartWorkoutActivity extends AppCompatActivity implements SerieList
     }
 
     private void initDependencies() {
-        DatabaseHelper dbHelper = new DatabaseHelper(this);
-        EntrenamientoDAO entrenamientoDao = new EntrenamientoDAO(dbHelper);
-        serieDao = new SerieDAO(dbHelper);
-        workoutManager = new WorkoutManager(entrenamientoDao);
-        authManager = new AuthManager(new UsuarioDAO(dbHelper));
+        workoutManager = new WorkoutManager();
+        authManager = new AuthManager(this);
     }
 
     private void initViews() {
@@ -78,26 +74,49 @@ public class StartWorkoutActivity extends AppCompatActivity implements SerieList
 
     private void configurarRecyclerView() {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-
         listaSeries = new ArrayList<>();
         adapter = new SerieAdapter(listaSeries, this);
         recyclerView.setAdapter(adapter);
     }
 
     private void actualizarLista() {
-        if (workoutManager.getCurrentWorkout() != null) {
-            listaSeries = serieDao.findByEntrenamiento(workoutManager.getCurrentWorkout().getIdEntrenamiento());
-            adapter.actualizarDatos(listaSeries);
+        if (workoutManager.getCurrent() != null) {
+            workoutManager.obtenerSeries(workoutManager.getCurrent().getIdEntrenamiento(), new WorkoutManager.WorkoutCallback<List<Serie>>() {
+                @Override
+                public void onSuccess(List<Serie> result) {
+                    listaSeries = result;
+                    adapter.actualizarDatos(listaSeries);
+                }
+
+                @Override
+                public void onError(String error) {
+                    Toast.makeText(StartWorkoutActivity.this, error, Toast.LENGTH_SHORT).show();
+                }
+            });
         }
     }
 
     private void setupWorkout() {
         Usuario user = authManager.getCurrentSession();
         if (user != null) {
-            int userId = user.getIdUsuario().intValue();
-            if (!workoutManager.iniciarEntrenamiento(userId)) {
-                Toast.makeText(this, "Error al crear sesión", Toast.LENGTH_SHORT).show();
-            }
+            Entrenamiento e = new Entrenamiento();
+            e.setIdUsuario(user.getIdUsuario().intValue());
+            e.setNombre("Entrenamiento Nuevo");
+            e.setComentarios("");
+            e.setFecha(new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(new Date()));
+
+            workoutManager.crearEntrenamiento(e, new WorkoutManager.WorkoutCallback<Entrenamiento>() {
+                @Override
+                public void onSuccess(Entrenamiento result) {
+                    Toast.makeText(StartWorkoutActivity.this, "Sesión iniciada", Toast.LENGTH_SHORT).show();
+                }
+
+                @Override
+                public void onError(String error) {
+                    Toast.makeText(StartWorkoutActivity.this, "Error: " + error, Toast.LENGTH_SHORT).show();
+                    finish();
+                }
+            });
         } else {
             finish();
         }
@@ -105,29 +124,25 @@ public class StartWorkoutActivity extends AppCompatActivity implements SerieList
 
     private void setupListeners() {
         btnAddExercise.setOnClickListener(v -> {
-            if (workoutManager.getCurrentWorkout() != null) {
+            if (workoutManager.getCurrent() != null) {
                 Intent intent = new Intent(this, SetFormActivity.class);
-                intent.putExtra("TRAINING_ID", workoutManager.getCurrentWorkout().getIdEntrenamiento());
+                intent.putExtra("TRAINING_ID", workoutManager.getCurrent().getIdEntrenamiento());
                 startActivity(intent);
                 overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
             }
         });
 
         btnSave.setOnClickListener(v -> {
-            String nombre = Objects.requireNonNull(etName.getText()).toString();
-            String sensaciones = Objects.requireNonNull(etSensaciones.getText()).toString();
-
-            if (workoutManager.finalizarEntrenamiento(nombre, sensaciones)) {
-                Toast.makeText(this, "Entrenamiento guardado", Toast.LENGTH_SHORT).show();
-                overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
-                finish();
-            }
+            workoutManager.finalizar();
+            Toast.makeText(this, "Entrenamiento guardado", Toast.LENGTH_SHORT).show();
+            finish();
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
         });
 
         btnBack.setOnClickListener(v -> {
-            workoutManager.cancelarEntrenamiento();
-            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+            workoutManager.finalizar();
             finish();
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
         });
     }
 
@@ -139,15 +154,11 @@ public class StartWorkoutActivity extends AppCompatActivity implements SerieList
 
     @Override
     public void onSerieDelete(int position) {
-        Serie s = listaSeries.get(position);
-        if (serieDao.delete(s.getIdSerie())) {
-            actualizarLista();
-            Toast.makeText(this, "Serie eliminada", Toast.LENGTH_SHORT).show();
-        }
+        Toast.makeText(this, "Eliminar serie no disponible en API", Toast.LENGTH_SHORT).show();
     }
 
     @Override
     public void onSerieEdit(int position) {
-        Toast.makeText(this, "Función de editar próximamente", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Función próximamente", Toast.LENGTH_SHORT).show();
     }
 }

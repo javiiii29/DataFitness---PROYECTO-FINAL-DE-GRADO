@@ -10,9 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.myapplication.R;
 import com.example.myapplication.adapters.EventoAdapter;
 import com.example.myapplication.adapters.EventListener;
-import com.example.myapplication.dao.EventoDAO;
-import com.example.myapplication.dao.UsuarioDAO;
-import com.example.myapplication.database.DatabaseHelper;
+import com.example.myapplication.manager.CommunityManager;
 import com.example.myapplication.models.Evento;
 import com.google.android.material.button.MaterialButton;
 import java.util.List;
@@ -20,8 +18,7 @@ import java.util.List;
 public class EventsActivity extends AppCompatActivity implements EventListener {
 
     private RecyclerView rv;
-    private EventoDAO eventoDao;
-    private UsuarioDAO usuarioDao;
+    private CommunityManager communityManager;
     private List<Evento> listaEventos;
 
     @Override
@@ -29,9 +26,7 @@ public class EventsActivity extends AppCompatActivity implements EventListener {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_events);
 
-        DatabaseHelper db = new DatabaseHelper(this);
-        eventoDao = new EventoDAO(db);
-        usuarioDao = new UsuarioDAO(db);
+        communityManager = new CommunityManager();
 
         initViews();
         setupNavigation();
@@ -46,7 +41,6 @@ public class EventsActivity extends AppCompatActivity implements EventListener {
             startActivity(new Intent(this, EventFormActivity.class));
             overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
         });
-
     }
 
     private void setupNavigation() {
@@ -60,11 +54,9 @@ public class EventsActivity extends AppCompatActivity implements EventListener {
             finish();
         });
 
-
         btnHome.setOnClickListener(v -> {
-            startActivity(new Intent(this, EventsActivity.class));
-            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
-            finish();
+            // Ya estamos en esta activity, pero si quieres refrescar:
+            loadEvents();
         });
 
         btnProfile.setOnClickListener(v -> {
@@ -81,18 +73,32 @@ public class EventsActivity extends AppCompatActivity implements EventListener {
     }
 
     private void loadEvents() {
-        listaEventos = eventoDao.obtenerTodos();
-        EventoAdapter adapter = new EventoAdapter(listaEventos, this, usuarioDao);
-        rv.setAdapter(adapter);
+        communityManager.obtenerEventos(new CommunityManager.CommunityCallback<List<Evento>>() {
+            @Override
+            public void onSuccess(List<Evento> result) {
+                listaEventos = result;
+                // He quitado el usuarioDao del constructor del adapter porque ya no existe
+                EventoAdapter adapter = new EventoAdapter(listaEventos, EventsActivity.this);
+                rv.setAdapter(adapter);
+            }
+
+            @Override
+            public void onError(String error) {
+                Toast.makeText(EventsActivity.this, "Error al cargar eventos: " + error, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     @Override
     public void onEventClick(int position) {
-        Evento e = listaEventos.get(position);
-        Intent i = new Intent(this, ViewEventActivity.class);
-        i.putExtra("ID_EVENTO", e.getIdEvento());
-        startActivity(i);
-        overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+        if (listaEventos != null && position < listaEventos.size()) {
+            Evento e = listaEventos.get(position);
+            Intent i = new Intent(this, ViewEventActivity.class);
+            // Pasamos el ID del evento (ahora es Long por el modelo nuevo)
+            i.putExtra("ID_EVENTO", e.getIdEvento());
+            startActivity(i);
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+        }
     }
 
     @Override

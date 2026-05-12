@@ -2,7 +2,6 @@ package com.example.myapplication.activities;
 
 import android.graphics.Color;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -10,20 +9,20 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.myapplication.R;
-import com.example.myapplication.dao.EventoDAO;
-import com.example.myapplication.dao.UsuarioDAO;
-import com.example.myapplication.database.DatabaseHelper;
 import com.example.myapplication.manager.AuthManager;
+import com.example.myapplication.manager.CommunityManager;
 import com.example.myapplication.models.Evento;
 import com.example.myapplication.models.Usuario;
 import com.google.android.material.button.MaterialButton;
 
+import java.util.List;
+
 public class ViewEventActivity extends AppCompatActivity {
 
     private TextView tvNombre, tvFecha, tvHora, tvLocalizacion, tvMaxPart, tvDescExt;
-    private MaterialButton btnJoin, btnEdit;
-    private EventoDAO eventoDao;
+    private MaterialButton btnJoin;
     private AuthManager authManager;
+    private CommunityManager communityManager;
     private long idEvento;
 
     @Override
@@ -31,9 +30,8 @@ public class ViewEventActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_view_event);
 
-        DatabaseHelper dbHelper = new DatabaseHelper(this);
-        eventoDao = new EventoDAO(dbHelper);
-        authManager = new AuthManager(new UsuarioDAO(dbHelper));
+        authManager = new AuthManager(this);
+        communityManager = new CommunityManager();
 
         idEvento = getIntent().getLongExtra("ID_EVENTO", -1);
 
@@ -49,22 +47,11 @@ public class ViewEventActivity extends AppCompatActivity {
         tvMaxPart = findViewById(R.id.tvDetailMaxParticipants);
         tvDescExt = findViewById(R.id.tvDetailDescriptionExtended);
         btnJoin = findViewById(R.id.btnJoinEvent);
-        btnEdit = findViewById(R.id.btnJoinEvent); // Cambia este ID si creaste uno específico para editar
         ImageView btnBack = findViewById(R.id.btnBackDetail);
 
         btnBack.setOnClickListener(v -> finish());
 
-        btnJoin.setOnClickListener(v -> {
-            Usuario user = authManager.getCurrentSession();
-            if (user != null) {
-                if (eventoDao.apuntarUsuario(idEvento, user.getIdUsuario())) {
-                    Toast.makeText(this, "Te has apuntado al evento", Toast.LENGTH_SHORT).show();
-                    loadData();
-                } else {
-                    Toast.makeText(this, "Error al apuntarse", Toast.LENGTH_SHORT).show();
-                }
-            }
-        });
+        btnJoin.setOnClickListener(v -> joinEvent());
     }
 
     private void loadData() {
@@ -73,30 +60,81 @@ public class ViewEventActivity extends AppCompatActivity {
             return;
         }
 
-        Evento e = eventoDao.buscarPorId(idEvento);
         Usuario current = authManager.getCurrentSession();
+        if (current == null) return;
 
-        if (e != null && current != null) {
-            tvNombre.setText(e.getNombre());
-            tvFecha.setText(e.getFecha());
-            tvHora.setText(e.getHora());
-            tvLocalizacion.setText(e.getZona());
-            tvMaxPart.setText(e.getMaxParticipantes() + " personas");
-            tvDescExt.setText(e.getDescripcion());
-
-            if (e.getIdUsuario() == current.getIdUsuario()) {
-                btnJoin.setEnabled(false);
-                btnJoin.setText("TU EVENTO (ORGANIZADOR)");
-                btnJoin.setBackgroundColor(Color.LTGRAY);
-                // Aquí harías btnEdit.setVisibility(View.VISIBLE) si tienes el botón separado
-            } else if (eventoDao.estaApuntado(idEvento, current.getIdUsuario())) {
-                btnJoin.setEnabled(false);
-                btnJoin.setText("YA ESTÁS APUNTADO");
-                btnJoin.setBackgroundColor(Color.GRAY);
-            } else {
-                btnJoin.setEnabled(true);
-                btnJoin.setText("APUNTARSE AL EVENTO");
+        communityManager.obtenerEventos(new CommunityManager.CommunityCallback<List<Evento>>() {
+            @Override
+            public void onSuccess(List<Evento> result) {
+                for (Evento e : result) {
+                    if (e.getIdEvento() == idEvento) {
+                        actualizarUI(e, current);
+                        break;
+                    }
+                }
             }
+
+            @Override
+            public void onError(String error) {
+                Toast.makeText(ViewEventActivity.this, "Error al cargar datos", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void actualizarUI(Evento e, Usuario current) {
+        tvNombre.setText(e.getNombre());
+        tvFecha.setText(e.getFecha());
+        tvHora.setText(e.getHora());
+        tvLocalizacion.setText(e.getZona());
+        tvMaxPart.setText(e.getMaxParticipantes() + " personas");
+        tvDescExt.setText(e.getDescripcion());
+
+        if (e.getIdUsuario() == current.getIdUsuario().longValue()) {
+            btnJoin.setEnabled(false);
+            btnJoin.setText("TU EVENTO (ORGANIZADOR)");
+            btnJoin.setBackgroundColor(Color.LTGRAY);
+        } else {
+            checkMembership(current.getIdUsuario());
+        }
+    }
+
+    private void checkMembership(long idUsuario) {
+        communityManager.verificarAsistencia((int) idEvento, idUsuario, new CommunityManager.CommunityCallback<Boolean>() {
+            @Override
+            public void onSuccess(Boolean asiste) {
+                if (asiste) {
+                    btnJoin.setEnabled(false);
+                    btnJoin.setText("YA ESTÁS APUNTADO");
+                    btnJoin.setBackgroundColor(Color.GRAY);
+                } else {
+                    btnJoin.setEnabled(true);
+                    btnJoin.setText("APUNTARSE AL EVENTO");
+                    btnJoin.setBackgroundColor(getResources().getColor(R.color.black, getTheme()));
+                }
+            }
+
+            @Override
+            public void onError(String error) {
+                btnJoin.setEnabled(false);
+            }
+        });
+    }
+
+    private void joinEvent() {
+        Usuario user = authManager.getCurrentSession();
+        if (user != null) {
+            communityManager.apuntarseAEvento((int) idEvento, user.getIdUsuario(), new CommunityManager.CommunityCallback<Void>() {
+                @Override
+                public void onSuccess(Void result) {
+                    Toast.makeText(ViewEventActivity.this, "Te has apuntado al evento", Toast.LENGTH_SHORT).show();
+                    loadData();
+                }
+
+                @Override
+                public void onError(String error) {
+                    Toast.makeText(ViewEventActivity.this, "Error al apuntarse", Toast.LENGTH_SHORT).show();
+                }
+            });
         }
     }
 }

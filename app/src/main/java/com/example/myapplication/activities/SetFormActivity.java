@@ -7,9 +7,9 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.myapplication.R;
-import com.example.myapplication.dao.SerieDAO;
-import com.example.myapplication.database.DatabaseHelper;
+import com.example.myapplication.manager.WorkoutManager;
 import com.example.myapplication.models.Serie;
+import com.example.myapplication.models.SerieResponse;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -20,7 +20,7 @@ public class SetFormActivity extends AppCompatActivity {
     private TextInputEditText etName, etWeight, etReps, etTime, etRecovery;
     private MaterialButton btnAdd;
     private ImageView btnBack;
-    private SerieDAO serieDao;
+    private WorkoutManager workoutManager;
     private int trainingId;
 
     @Override
@@ -28,7 +28,6 @@ public class SetFormActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_set_form);
 
-        // Recuperamos el ID del entrenamiento del Intent
         trainingId = getIntent().getIntExtra("TRAINING_ID", -1);
 
         initDependencies();
@@ -37,13 +36,12 @@ public class SetFormActivity extends AppCompatActivity {
     }
 
     private void initDependencies() {
-        DatabaseHelper dbHelper = new DatabaseHelper(this);
-        serieDao = new SerieDAO(dbHelper);
+        workoutManager = new WorkoutManager();
     }
 
     private void initViews() {
         etName = findViewById(R.id.etNameExercise);
-        etWeight = findViewById(R.id.etNameWeight); // ID según tu XML
+        etWeight = findViewById(R.id.etNameWeight);
         etReps = findViewById(R.id.etRepetitions);
         etTime = findViewById(R.id.etTime);
         etRecovery = findViewById(R.id.etRecovery);
@@ -64,19 +62,26 @@ public class SetFormActivity extends AppCompatActivity {
             Serie nuevaSerie = new Serie();
             nuevaSerie.setIdEntrenamiento(trainingId);
             nuevaSerie.setNombreEjercicio(Objects.requireNonNull(etName.getText()).toString());
-            nuevaSerie.setPeso(Float.parseFloat(Objects.requireNonNull(etWeight.getText()).toString()));
+            nuevaSerie.setPeso(Double.parseDouble(Objects.requireNonNull(etWeight.getText()).toString()));
             nuevaSerie.setRepeticiones(Integer.parseInt(Objects.requireNonNull(etReps.getText()).toString()));
-            nuevaSerie.setTiempo(Integer.parseInt(Objects.requireNonNull(etTime.getText()).toString()));
-            nuevaSerie.setRecuperacion(Integer.parseInt(Objects.requireNonNull(etRecovery.getText()).toString()));
 
-            if (serieDao.insert(nuevaSerie)) {
-                Toast.makeText(this, "Serie añadida correctamente", Toast.LENGTH_SHORT).show();
-                limpiarFormulario();
-                overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
-                finish();
-            } else {
-                Toast.makeText(this, "Error al guardar la serie", Toast.LENGTH_SHORT).show();
-            }
+            nuevaSerie.setTiempo(Objects.requireNonNull(etTime.getText()).toString());
+            nuevaSerie.setRecuperacion(Objects.requireNonNull(etRecovery.getText()).toString());
+
+            workoutManager.añadirSerie(nuevaSerie, new WorkoutManager.WorkoutCallback<SerieResponse>() {
+                @Override
+                public void onSuccess(SerieResponse result) {
+                    Toast.makeText(SetFormActivity.this, "Serie añadida correctamente", Toast.LENGTH_SHORT).show();
+                    limpiarFormulario();
+                    overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+                    finish();
+                }
+
+                @Override
+                public void onError(String error) {
+                    Toast.makeText(SetFormActivity.this, "Error al guardar: " + error, Toast.LENGTH_SHORT).show();
+                }
+            });
         }
     }
 

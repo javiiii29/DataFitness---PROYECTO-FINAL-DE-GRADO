@@ -1,39 +1,45 @@
 package com.example.myapplication.models;
 
+import com.google.gson.annotations.SerializedName;
+
 public class Serie {
-    private int idSerie;
-    private int idEntrenamiento;
+    @SerializedName("id_serie")
+    private Integer idSerie;
+
+    @SerializedName("id_entrenamiento")
+    private Integer idEntrenamiento;
+
+    @SerializedName("nombre_ejercicio")
     private String nombreEjercicio;
-    private float peso;
-    private int repeticiones;
-    private int tiempo;
-    private int recuperacion;
+
+    @SerializedName("peso")
+    private Double peso;
+
+    @SerializedName("repeticiones")
+    private Integer repeticiones;
+
+    @SerializedName("tiempo")
+    private String tiempo;
+
+    @SerializedName("recuperacion")
+    private String recuperacion;
 
     public Serie() {
     }
 
-    public Serie(int idEntrenamiento, String nombreEjercicio, float peso, int repeticiones, int tiempo, int recuperacion) {
-        this.idEntrenamiento = idEntrenamiento;
-        this.nombreEjercicio = nombreEjercicio;
-        this.peso = peso;
-        this.repeticiones = repeticiones;
-        this.tiempo = tiempo;
-        this.recuperacion = recuperacion;
-    }
-
-    public int getIdSerie() {
+    public Integer getIdSerie() {
         return idSerie;
     }
 
-    public void setIdSerie(int idSerie) {
+    public void setIdSerie(Integer idSerie) {
         this.idSerie = idSerie;
     }
 
-    public int getIdEntrenamiento() {
+    public Integer getIdEntrenamiento() {
         return idEntrenamiento;
     }
 
-    public void setIdEntrenamiento(int idEntrenamiento) {
+    public void setIdEntrenamiento(Integer idEntrenamiento) {
         this.idEntrenamiento = idEntrenamiento;
     }
 
@@ -45,35 +51,35 @@ public class Serie {
         this.nombreEjercicio = nombreEjercicio;
     }
 
-    public float getPeso() {
+    public Double getPeso() {
         return peso;
     }
 
-    public void setPeso(float peso) {
+    public void setPeso(Double peso) {
         this.peso = peso;
     }
 
-    public int getRepeticiones() {
+    public Integer getRepeticiones() {
         return repeticiones;
     }
 
-    public void setRepeticiones(int repeticiones) {
+    public void setRepeticiones(Integer repeticiones) {
         this.repeticiones = repeticiones;
     }
 
-    public int getTiempo() {
+    public String getTiempo() {
         return tiempo;
     }
 
-    public void setTiempo(int tiempo) {
+    public void setTiempo(String tiempo) {
         this.tiempo = tiempo;
     }
 
-    public int getRecuperacion() {
+    public String getRecuperacion() {
         return recuperacion;
     }
 
-    public void setRecuperacion(int recuperacion) {
+    public void setRecuperacion(String recuperacion) {
         this.recuperacion = recuperacion;
     }
 }

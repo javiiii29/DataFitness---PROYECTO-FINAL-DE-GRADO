@@ -1,19 +1,48 @@
 package com.example.myapplication.models;
 
+import com.google.gson.annotations.SerializedName;
+
 public class Usuario {
+    @SerializedName("id")
     private Long idUsuario;
+
+    @SerializedName("nombre")
     private String nombre;
+
+    @SerializedName("apellidos")
     private String apellidos;
+
+    @SerializedName("username")
     private String username;
+
+    @SerializedName("email")
     private String email;
+
+    @SerializedName("password")
     private String passwordHash;
+
+    @SerializedName("ciudadResidencia")
     private String ciudadResidencia;
+
+    @SerializedName("codigoPostal")
     private String codigoPostal;
-    private int edad;
-    private float peso;
-    private float estatura;
+
+    @SerializedName("edad")
+    private Integer edad;
+
+    @SerializedName("peso")
+    private Double peso;
+
+    @SerializedName("estatura")
+    private Double estatura;
+
+    @SerializedName("nivelExperiencia")
     private String nivelExperiencia;
+
+    @SerializedName("objetivos")
     private String objetivos;
+
+    @SerializedName("idioma")
     private String idioma;
 
     public Usuario() {
@@ -21,7 +50,7 @@ public class Usuario {
 
     public Usuario(Long idUsuario, String nombre, String apellidos, String username,
                    String email, String passwordHash, String ciudadResidencia,
-                   String codigoPostal, int edad, float peso, float estatura,
+                   String codigoPostal, Integer edad, Double peso, Double estatura,
                    String nivelExperiencia, String objetivos, String idioma) {
         this.idUsuario = idUsuario;
         this.nombre = nombre;
@@ -39,7 +68,7 @@ public class Usuario {
         this.idioma = idioma;
     }
 
-    public void actualizarDatosBiometricos(float peso, float estatura, String objetivos) {
+    public void actualizarDatosBiometricos(Double peso, Double estatura, String objetivos) {
         this.peso = peso;
         this.estatura = estatura;
         this.objetivos = objetivos;
@@ -109,27 +138,27 @@ public class Usuario {
         this.codigoPostal = codigoPostal;
     }
 
-    public int getEdad() {
+    public Integer getEdad() {
         return edad;
     }
 
-    public void setEdad(int edad) {
+    public void setEdad(Integer edad) {
         this.edad = edad;
     }
 
-    public float getPeso() {
+    public Double getPeso() {
         return peso;
     }
 
-    public void setPeso(float peso) {
+    public void setPeso(Double peso) {
         this.peso = peso;
     }
 
-    public float getEstatura() {
+    public Double getEstatura() {
         return estatura;
     }
 
-    public void setEstatura(float estatura) {
+    public void setEstatura(Double estatura) {
         this.estatura = estatura;
     }
 
@@ -156,6 +185,4 @@ public class Usuario {
     public void setIdioma(String idioma) {
         this.idioma = idioma;
     }
-
-
 }

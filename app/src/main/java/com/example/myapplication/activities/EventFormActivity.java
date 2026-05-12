@@ -8,16 +8,12 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.myapplication.R;
-import com.example.myapplication.dao.EventoDAO;
-import com.example.myapplication.dao.UsuarioDAO;
-import com.example.myapplication.database.DatabaseHelper;
 import com.example.myapplication.manager.AuthManager;
+import com.example.myapplication.manager.CommunityManager;
 import com.example.myapplication.models.Evento;
 import com.example.myapplication.models.Usuario;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
-
-import java.util.Objects;
 
 public class EventFormActivity extends AppCompatActivity {
 
@@ -26,7 +22,7 @@ public class EventFormActivity extends AppCompatActivity {
     private MaterialButton btnCreate;
     private ImageView btnBack;
 
-    private EventoDAO eventoDao;
+    private CommunityManager communityManager;
     private AuthManager authManager;
 
     @Override
@@ -40,9 +36,8 @@ public class EventFormActivity extends AppCompatActivity {
     }
 
     private void initDependencies() {
-        DatabaseHelper dbHelper = new DatabaseHelper(this);
-        eventoDao = new EventoDAO(dbHelper);
-        authManager = new AuthManager(new UsuarioDAO(dbHelper));
+        authManager = new AuthManager(this);
+        communityManager = new CommunityManager();
     }
 
     private void initViews() {
@@ -61,9 +56,9 @@ public class EventFormActivity extends AppCompatActivity {
 
     private void setupListeners() {
         btnBack.setOnClickListener(v -> {
-                    overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
-                    finish();
-                });
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+            finish();
+        });
         btnCreate.setOnClickListener(v -> saveEvent());
     }
 
@@ -104,14 +99,18 @@ public class EventFormActivity extends AppCompatActivity {
         nuevoEvento.setDescripcion(descExt);
         nuevoEvento.setIdUsuario(currentUser.getIdUsuario());
 
-        long result = eventoDao.insertar(nuevoEvento);
+        communityManager.crearEvento(nuevoEvento, new CommunityManager.CommunityCallback<Evento>() {
+            @Override
+            public void onSuccess(Evento result) {
+                Toast.makeText(EventFormActivity.this, "Evento creado correctamente", Toast.LENGTH_SHORT).show();
+                overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+                finish();
+            }
 
-        if (result != -1) {
-            Toast.makeText(this, "Evento creado correctamente", Toast.LENGTH_SHORT).show();
-            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
-            finish();
-        } else {
-            Toast.makeText(this, "Error al guardar en la base de datos", Toast.LENGTH_SHORT).show();
-        }
+            @Override
+            public void onError(String error) {
+                Toast.makeText(EventFormActivity.this, "Error al crear evento: " + error, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 }

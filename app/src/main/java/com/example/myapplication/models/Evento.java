@@ -1,24 +1,46 @@
 package com.example.myapplication.models;
 
+import com.google.gson.annotations.SerializedName;
+
 public class Evento {
-    private long idEvento;
+    @SerializedName("id_evento")
+    private Long idEvento;
+
+    @SerializedName("nombre")
     private String nombre;
-    private int maxParticipantes;
+
+    @SerializedName("max_participantes")
+    private Integer maxParticipantes;
+
+    @SerializedName("fecha")
     private String fecha;
+
+    @SerializedName("hora")
     private String hora;
+
+    @SerializedName("zona")
     private String zona;
+
+    @SerializedName("subtitulo")
     private String subtitulo;
+
+    @SerializedName("descripcion")
     private String descripcion;
-    private long idUsuario;
+
+    @SerializedName("id_usuario")
+    private Long idUsuario;
+
+    @SerializedName("nombre_organizador")
+    private String nombreOrganizador;
 
     public Evento() {
     }
 
-    public long getIdEvento() {
+    public Long getIdEvento() {
         return idEvento;
     }
 
-    public void setIdEvento(long idEvento) {
+    public void setIdEvento(Long idEvento) {
         this.idEvento = idEvento;
     }
 
@@ -30,11 +52,11 @@ public class Evento {
         this.nombre = nombre;
     }
 
-    public int getMaxParticipantes() {
+    public Integer getMaxParticipantes() {
         return maxParticipantes;
     }
 
-    public void setMaxParticipantes(int maxParticipantes) {
+    public void setMaxParticipantes(Integer maxParticipantes) {
         this.maxParticipantes = maxParticipantes;
     }
 
@@ -78,11 +100,19 @@ public class Evento {
         this.descripcion = descripcion;
     }
 
-    public long getIdUsuario() {
+    public Long getIdUsuario() {
         return idUsuario;
     }
 
-    public void setIdUsuario(long idUsuario) {
+    public void setIdUsuario(Long idUsuario) {
         this.idUsuario = idUsuario;
+    }
+
+    public String getNombreOrganizador() {
+        return nombreOrganizador;
+    }
+
+    public void setNombreOrganizador(String nombreOrganizador) {
+        this.nombreOrganizador = nombreOrganizador;
     }
 }

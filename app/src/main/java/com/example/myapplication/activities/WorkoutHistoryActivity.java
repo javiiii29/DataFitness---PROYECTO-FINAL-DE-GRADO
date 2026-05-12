@@ -11,11 +11,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.myapplication.R;
 import com.example.myapplication.adapters.WorkoutAdapter;
 import com.example.myapplication.adapters.WorkoutListener;
-import com.example.myapplication.dao.EntrenamientoDAO;
-import com.example.myapplication.dao.SerieDAO;
-import com.example.myapplication.dao.UsuarioDAO;
-import com.example.myapplication.database.DatabaseHelper;
 import com.example.myapplication.manager.AuthManager;
+import com.example.myapplication.manager.WorkoutManager;
 import com.example.myapplication.models.Entrenamiento;
 import com.example.myapplication.models.Usuario;
 
@@ -27,7 +24,7 @@ public class WorkoutHistoryActivity extends AppCompatActivity implements Workout
     private RecyclerView recyclerView;
     private WorkoutAdapter adapter;
     private List<Entrenamiento> listaEntrenamientos;
-    private EntrenamientoDAO entrenamientoDao;
+    private WorkoutManager workoutManager;
     private AuthManager authManager;
 
     @Override
@@ -42,36 +39,41 @@ public class WorkoutHistoryActivity extends AppCompatActivity implements Workout
     }
 
     private void initDependencies() {
-        DatabaseHelper dbHelper = new DatabaseHelper(this);
-        entrenamientoDao = new EntrenamientoDAO(dbHelper);
-        authManager = new AuthManager(new UsuarioDAO(dbHelper));
+        workoutManager = new WorkoutManager();
+        authManager = new AuthManager(this);
     }
 
     private void initViews() {
         recyclerView = findViewById(R.id.entrenosRv);
         ImageView btnBack = findViewById(R.id.btnBack);
         btnBack.setOnClickListener(v ->{
-                overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
-                finish();
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+            finish();
         });
     }
 
     private void configurarRecyclerView() {
-        DatabaseHelper dbHelper = new DatabaseHelper(this);
-        SerieDAO serieDao = new SerieDAO(dbHelper);
-
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         listaEntrenamientos = new ArrayList<>();
-        adapter = new WorkoutAdapter(listaEntrenamientos, this, serieDao);
+        adapter = new WorkoutAdapter(listaEntrenamientos, this);
         recyclerView.setAdapter(adapter);
     }
 
     private void actualizarLista() {
         Usuario user = authManager.getCurrentSession();
         if (user != null) {
-            int userId = user.getIdUsuario().intValue();
-            listaEntrenamientos = entrenamientoDao.getAllByUser(userId);
-            adapter.actualizarDatos(listaEntrenamientos);
+            workoutManager.obtenerEntrenamientos(user.getIdUsuario(), new WorkoutManager.WorkoutCallback<List<Entrenamiento>>() {
+                @Override
+                public void onSuccess(List<Entrenamiento> result) {
+                    listaEntrenamientos = result;
+                    adapter.actualizarDatos(listaEntrenamientos);
+                }
+
+                @Override
+                public void onError(String error) {
+                    Toast.makeText(WorkoutHistoryActivity.this, "Error: " + error, Toast.LENGTH_SHORT).show();
+                }
+            });
         }
     }
 
@@ -83,11 +85,7 @@ public class WorkoutHistoryActivity extends AppCompatActivity implements Workout
 
     @Override
     public void onWorkoutDelete(int position) {
-        Entrenamiento e = listaEntrenamientos.get(position);
-        if (entrenamientoDao.delete(e.getIdEntrenamiento())) {
-            actualizarLista();
-            Toast.makeText(this, "Eliminado", Toast.LENGTH_SHORT).show();
-        }
+        Toast.makeText(this, "Borrado no disponible en el API actual", Toast.LENGTH_SHORT).show();
     }
 
     @Override

@@ -8,7 +8,6 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapplication.R;
-import com.example.myapplication.dao.SerieDAO;
 import com.example.myapplication.models.Entrenamiento;
 
 import java.util.List;
@@ -16,12 +15,10 @@ import java.util.List;
 public class WorkoutAdapter extends RecyclerView.Adapter<WorkoutViewHolder> {
     private List<Entrenamiento> listaEntrenamientos;
     private WorkoutListener listener;
-    private SerieDAO serieDao;
 
-    public WorkoutAdapter(List<Entrenamiento> listaEntrenamientos, WorkoutListener listener, SerieDAO serieDao) {
+    public WorkoutAdapter(List<Entrenamiento> listaEntrenamientos, WorkoutListener listener) {
         this.listaEntrenamientos = listaEntrenamientos;
         this.listener = listener;
-        this.serieDao = serieDao;
     }
 
     @NonNull
@@ -36,17 +33,13 @@ public class WorkoutAdapter extends RecyclerView.Adapter<WorkoutViewHolder> {
     public void onBindViewHolder(@NonNull WorkoutViewHolder holder, int position) {
         Entrenamiento e = listaEntrenamientos.get(position);
 
-        int idEntreno = e.getIdEntrenamiento();
-        int numSeries = serieDao.getCantidadSeries(idEntreno);
-        int segundosTotales = serieDao.getTiempoTotal(idEntreno);
-
-        int minutos = segundosTotales / 60;
-        int segundos = segundosTotales % 60;
+        int minutos = e.getTiempoTotal() / 60;
+        int segundos = e.getTiempoTotal() % 60;
         String tiempoFormateado = String.format("%02d:%02d", minutos, segundos);
 
         holder.tvTitle.setText(e.getFecha());
         holder.tvDescription.setText(e.getComentarios());
-        holder.tvSeries.setText(numSeries + " series");
+        holder.tvSeries.setText(e.getNumSeries() + " series");
         holder.tvTime.setText(tiempoFormateado);
 
         holder.itemView.setOnClickListener(v -> {

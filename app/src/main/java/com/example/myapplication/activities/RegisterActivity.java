@@ -11,30 +11,26 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.myapplication.R;
 import com.example.myapplication.manager.AuthManager;
-import com.example.myapplication.database.DatabaseHelper;
-import com.example.myapplication.dao.UsuarioDAO;
 import com.example.myapplication.models.Usuario;
+import com.example.myapplication.network.RetrofitClient;
+import com.example.myapplication.network.UserApi;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.Calendar;
 import java.util.Objects;
 
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
 public class RegisterActivity extends AppCompatActivity {
 
-    private TextInputEditText etName;
-    private TextInputEditText etSurnameOne;
-    private TextInputEditText etUsername;
-    private TextInputEditText etEmail;
-    private TextInputEditText etCity;
-    private TextInputEditText etCP;
-    private TextInputEditText etYear;
-    private TextInputEditText etHeight;
-    private TextInputEditText etWeight;
-    private TextInputEditText etPassword;
+    private TextInputEditText etName, etSurnameOne, etUsername, etEmail, etCity, etCP, etYear, etHeight, etWeight, etPassword;
     private Spinner spinnerNivel, spinnerObjetivos;
     private MaterialButton btnReg;
     private AuthManager authManager;
+    private UserApi userApi;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -49,9 +45,8 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     private void initDependencies() {
-        DatabaseHelper dbHelper = new DatabaseHelper(this);
-        UsuarioDAO usuarioDAO = new UsuarioDAO(dbHelper);
-        authManager = new AuthManager(usuarioDAO);
+        authManager = new AuthManager(this);
+        userApi = RetrofitClient.getInstance().create(UserApi.class);
     }
 
     private void initViews() {
@@ -61,8 +56,6 @@ public class RegisterActivity extends AppCompatActivity {
         etEmail = findViewById(R.id.etEmailReg);
         etCity = findViewById(R.id.etCiudadResidencia);
         etCP = findViewById(R.id.etCodigoPostal);
-        //TextInputEditText etDay = findViewById(R.id.etDiaNacimiento);
-        //TextInputEditText etMonth = findViewById(R.id.etMesNacimiento);
         etYear = findViewById(R.id.etAnioNacimiento);
         etHeight = findViewById(R.id.etAltura);
         etWeight = findViewById(R.id.etPeso);
@@ -100,26 +93,38 @@ public class RegisterActivity extends AppCompatActivity {
         nuevoUsuario.setCodigoPostal(Objects.requireNonNull(etCP.getText()).toString());
         nuevoUsuario.setNivelExperiencia(spinnerNivel.getSelectedItem().toString());
         nuevoUsuario.setObjetivos(spinnerObjetivos.getSelectedItem().toString());
-        nuevoUsuario.setEstatura(Float.parseFloat(Objects.requireNonNull(etHeight.getText()).toString()));
-        nuevoUsuario.setPeso(Float.parseFloat(Objects.requireNonNull(etWeight.getText()).toString()));
-        int edad = calcularEdad(Integer.parseInt(Objects.requireNonNull(etYear.getText()).toString()));
-        nuevoUsuario.setEdad(edad);
-        String passwordPlana = Objects.requireNonNull(etPassword.getText()).toString();
+        nuevoUsuario.setEstatura(Double.parseDouble(Objects.requireNonNull(etHeight.getText()).toString()));
+        nuevoUsuario.setPeso(Double.parseDouble(Objects.requireNonNull(etWeight.getText()).toString()));
+        nuevoUsuario.setEdad(calcularEdad(Integer.parseInt(Objects.requireNonNull(etYear.getText()).toString())));
+        nuevoUsuario.setPasswordHash(Objects.requireNonNull(etPassword.getText()).toString());
 
-        if (authManager.registrar(nuevoUsuario, passwordPlana)) {
-            Toast.makeText(this, "Registro completado con éxito", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(RegisterActivity.this, WorkoutMenuActivity.class);
-            startActivity(intent);
-            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
-            finish();
-        } else {
-            Toast.makeText(this, "Error al registrar. El email podría estar duplicado.", Toast.LENGTH_SHORT).show();
-        }
+        userApi.registrar(nuevoUsuario).enqueue(new Callback<Usuario>() {
+            @Override
+            public void onResponse(Call<Usuario> call, Response<Usuario> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    authManager.saveSession(response.body());
+                    Toast.makeText(RegisterActivity.this, "Registro completado con éxito", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(RegisterActivity.this, EventsActivity.class);
+                    startActivity(intent);
+                    overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+                    finish();
+                } else {
+                    Toast.makeText(RegisterActivity.this, "Error: El email ya existe o datos inválidos", Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<Usuario> call, Throwable t) {
+                Toast.makeText(RegisterActivity.this, "Error de red: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private boolean camposVacios() {
-        return Objects.requireNonNull(etName.getText()).toString().isEmpty() || Objects.requireNonNull(etEmail.getText()).toString().isEmpty() ||
-                Objects.requireNonNull(etPassword.getText()).toString().isEmpty() || Objects.requireNonNull(etHeight.getText()).toString().isEmpty() ||
+        return Objects.requireNonNull(etName.getText()).toString().isEmpty() ||
+                Objects.requireNonNull(etEmail.getText()).toString().isEmpty() ||
+                Objects.requireNonNull(etPassword.getText()).toString().isEmpty() ||
+                Objects.requireNonNull(etHeight.getText()).toString().isEmpty() ||
                 Objects.requireNonNull(etWeight.getText()).toString().isEmpty();
     }
 
