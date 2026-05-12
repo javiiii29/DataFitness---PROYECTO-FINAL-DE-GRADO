@@ -11,7 +11,7 @@ import com.password4j.Password;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "DataFitness.db";
-    private static final int DATABASE_VERSION = 8;
+    private static final int DATABASE_VERSION = 9;
 
     public static final String TABLE_USUARIOS = "usuarios";
     public static final String COL_ID = "id_usuario";
