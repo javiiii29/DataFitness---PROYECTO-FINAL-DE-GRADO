@@ -1,44 +1,36 @@
 package com.example.myapplication.manager;
 
-import com.example.myapplication.dao.UsuarioDAO;
+import android.content.Context;
+import android.content.SharedPreferences;
 import com.example.myapplication.models.Usuario;
-import com.password4j.Password;
+import com.google.gson.Gson;
 
 public class AuthManager {
-    private final UsuarioDAO usuarioDao;
+    private final SharedPreferences prefs;
     private static Usuario currentSession;
 
-    public AuthManager(UsuarioDAO dao) {
-        this.usuarioDao = dao;
+    public AuthManager(Context context) {
+        this.prefs = context.getSharedPreferences("DataFitnessPrefs", Context.MODE_PRIVATE);
     }
 
-    public boolean login(String email, String passwordPlana) {
-        Usuario u = usuarioDao.findByEmail(email);
-        if (u != null) {
-            if (Password.check(passwordPlana, u.getPasswordHash()).withBcrypt()) {
-                currentSession = u;
-                return true;
+    public void saveSession(Usuario u) {
+        currentSession = u;
+        String userJson = new Gson().toJson(u);
+        prefs.edit().putString("user_session", userJson).apply();
+    }
+
+    public Usuario getCurrentSession() {
+        if (currentSession == null) {
+            String userJson = prefs.getString("user_session", null);
+            if (userJson != null) {
+                currentSession = new Gson().fromJson(userJson, Usuario.class);
             }
         }
-        return false;
-    }
-
-    public boolean registrar(Usuario u, String passwordPlana) {
-        String hash = Password.hash(passwordPlana).withBcrypt().getResult();
-        u.setPasswordHash(hash);
-        boolean insertado = usuarioDao.insert(u);
-        if (insertado) {
-            Usuario usuarioRecienCreado = usuarioDao.findByEmail(u.getEmail());
-            currentSession = usuarioRecienCreado;
-        }
-        return insertado;
+        return currentSession;
     }
 
     public void logout() {
         currentSession = null;
-    }
-
-    public Usuario getCurrentSession() {
-        return currentSession;
+        prefs.edit().remove("user_session").apply();
     }
 }
