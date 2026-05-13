@@ -5,6 +5,7 @@ import androidx.annotation.NonNull;
 import com.example.myapplication.models.Entrenamiento;
 import com.example.myapplication.models.Serie;
 import com.example.myapplication.models.SerieResponse;
+import com.example.myapplication.models.VerificarHoyResponse;
 import com.example.myapplication.network.RetrofitClient;
 import com.example.myapplication.network.WorkoutApi;
 
@@ -136,6 +137,25 @@ public class WorkoutManager {
             public void onFailure(@NonNull Call<List<Serie>> call, @NonNull Throwable t) { cb.onError(t.getMessage()); }
         });
     }
+
+    public void verificarHoy(long idUsuario, String fecha, WorkoutCallback<Boolean> cb) {
+        api.verificarHoy(idUsuario, fecha).enqueue(new Callback<>() {
+            @Override
+            public void onResponse(@NonNull Call<VerificarHoyResponse> call, @NonNull Response<VerificarHoyResponse> r) {
+                if (r.isSuccessful() && r.body() != null) {
+                    cb.onSuccess(r.body().isEntrenado());
+                } else {
+                    cb.onError("Error al verificar entrenamiento de hoy");
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<VerificarHoyResponse> call, @NonNull Throwable t) {
+                cb.onError(t.getMessage());
+            }
+        });
+    }
+
 
     public interface WorkoutCallback<T> {
         void onSuccess(T result);

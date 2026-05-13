@@ -1,21 +1,34 @@
 package com.example.myapplication.activities;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.myapplication.R;
 import com.example.myapplication.manager.AuthManager;
+import com.example.myapplication.manager.WorkoutManager;
+import com.example.myapplication.models.Usuario;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
+
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Locale;
 
 public class WorkoutMenuActivity extends AppCompatActivity {
 
     private MaterialButton btnStartWorkout;
     private MaterialCardView cardHistory;
     private ImageView menuHome, menuProfile;
+    private TextView tvLunes, tvMartes, tvMiercoles, tvJueves, tvViernes, tvSabado, tvDomingo;
+
+    private WorkoutManager workoutManager;
+    private AuthManager authManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,21 +38,68 @@ public class WorkoutMenuActivity extends AppCompatActivity {
         initDependencies();
         initViews();
         setupClickListeners();
+        marcarActividadHoy();
     }
 
     private void initDependencies() {
-        AuthManager authManager = new AuthManager(this);
+        authManager = new AuthManager(this);
+        workoutManager = new WorkoutManager();
     }
 
     private void initViews() {
         btnStartWorkout = findViewById(R.id.btnStartWorkout);
         cardHistory = findViewById(R.id.carHistory);
-        MaterialCardView cardGraph = findViewById(R.id.cardGraph);
-
         menuHome = findViewById(R.id.menuHome);
         menuProfile = findViewById(R.id.menuProfile);
 
-        ImageView menuWorkout = findViewById(R.id.menuWorkout);
+        tvLunes = findViewById(R.id.tvLunes);
+        tvMartes = findViewById(R.id.tvMartes);
+        tvMiercoles = findViewById(R.id.tvMiercoles);
+        tvJueves = findViewById(R.id.tvJueves);
+        tvViernes = findViewById(R.id.tvViernes);
+        tvSabado = findViewById(R.id.tvSabado);
+        tvDomingo = findViewById(R.id.tvDomingo);
+    }
+
+    private void marcarActividadHoy() {
+        Usuario user = authManager.getCurrentSession();
+        if (user == null) return;
+
+        Calendar calendar = Calendar.getInstance();
+
+        // Cambiamos el formato para que coincida con tu BD
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+        String fechaHoy = sdf.format(calendar.getTime());
+
+        int diaSemana = calendar.get(Calendar.DAY_OF_WEEK);
+        TextView tvHoy = getTextViewDia(diaSemana);
+
+        workoutManager.verificarHoy(user.getIdUsuario(), fechaHoy, new WorkoutManager.WorkoutCallback<Boolean>() {
+            @Override
+            public void onSuccess(Boolean entrenado) {
+                if (entrenado && tvHoy != null) {
+                    tvHoy.setBackgroundColor(Color.parseColor("#81C784"));
+                }
+            }
+
+            @Override
+            public void onError(String error) {
+                android.util.Log.e("DATA_FITNESS", "Error: " + error);
+            }
+        });
+    }
+
+    private TextView getTextViewDia(int dayOfWeek) {
+        switch (dayOfWeek) {
+            case Calendar.MONDAY: return tvLunes;
+            case Calendar.TUESDAY: return tvMartes;
+            case Calendar.WEDNESDAY: return tvMiercoles;
+            case Calendar.THURSDAY: return tvJueves;
+            case Calendar.FRIDAY: return tvViernes;
+            case Calendar.SATURDAY: return tvSabado;
+            case Calendar.SUNDAY: return tvDomingo;
+            default: return null;
+        }
     }
 
     private void setupClickListeners() {

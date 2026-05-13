@@ -66,4 +66,14 @@
     <string name="maxParticipantesLabel">MAX PARTICIPANTS</string>
 
     <string name="reutiliseSet">REUSE SET</string>
+
+    <string name="lunes">M</string>
+    <string name="martes">T</string>
+    <string name="miercoles">W</string>
+    <string name="jueves">T</string>
+    <string name="viernes">F</string>
+    <string name="sabado">S</string>
+    <string name="domingo">S</string>
+
+    <string name="semanalActivity">Weekly activity</string>
 </resources>

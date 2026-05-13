@@ -3,6 +3,8 @@ package com.example.myapplication.network;
 import com.example.myapplication.models.Entrenamiento;
 import com.example.myapplication.models.Serie;
 import com.example.myapplication.models.SerieResponse;
+import com.example.myapplication.models.VerificarHoyResponse;
+
 import java.util.List;
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -28,4 +30,11 @@ public interface WorkoutApi {
 
     @POST("api.php?accion=finalizar_entrenamiento")
     Call<Void> finalizarEntrenamiento(@Body Entrenamiento entrenamiento);
+
+    @GET("api.php?accion=verificar_hoy")
+    Call<VerificarHoyResponse> verificarHoy(
+            @Query("id_usuario") long idUsuario,
+            @Query("fecha") String fecha
+    );
+
 }
