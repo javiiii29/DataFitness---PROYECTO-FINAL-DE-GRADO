@@ -1,5 +1,7 @@
 package com.example.myapplication.manager;
 
+import androidx.annotation.NonNull;
+
 import com.example.myapplication.models.Entrenamiento;
 import com.example.myapplication.models.Serie;
 import com.example.myapplication.models.SerieResponse;
@@ -23,7 +25,7 @@ public class WorkoutManager {
     public void obtenerEntrenamientos(long idUsuario, WorkoutCallback<List<Entrenamiento>> cb) {
         api.obtenerEntrenamientos(idUsuario).enqueue(new Callback<List<Entrenamiento>>() {
             @Override
-            public void onResponse(Call<List<Entrenamiento>> call, Response<List<Entrenamiento>> r) {
+            public void onResponse(@NonNull Call<List<Entrenamiento>> call, @NonNull Response<List<Entrenamiento>> r) {
                 if (r.isSuccessful() && r.body() != null) {
                     cb.onSuccess(r.body());
                 } else {
@@ -32,7 +34,7 @@ public class WorkoutManager {
             }
 
             @Override
-            public void onFailure(Call<List<Entrenamiento>> call, Throwable t) {
+            public void onFailure(@NonNull Call<List<Entrenamiento>> call, @NonNull Throwable t) {
                 cb.onError(t.getMessage());
             }
         });
@@ -41,7 +43,7 @@ public class WorkoutManager {
     public void crearEntrenamiento(Entrenamiento e, WorkoutCallback<Entrenamiento> cb) {
         api.crearEntrenamiento(e).enqueue(new Callback<Entrenamiento>() {
             @Override
-            public void onResponse(Call<Entrenamiento> call, Response<Entrenamiento> r) {
+            public void onResponse(@NonNull Call<Entrenamiento> call, @NonNull Response<Entrenamiento> r) {
                 if (r.isSuccessful() && r.body() != null) {
                     current = r.body();
                     cb.onSuccess(current);
@@ -51,7 +53,25 @@ public class WorkoutManager {
             }
 
             @Override
-            public void onFailure(Call<Entrenamiento> call, Throwable t) {
+            public void onFailure(@NonNull Call<Entrenamiento> call, @NonNull Throwable t) {
+                cb.onError(t.getMessage());
+            }
+        });
+    }
+
+    public void obtenerEjerciciosUnicos(long idUsuario, WorkoutCallback<List<Serie>> cb) {
+        api.obtenerEjerciciosUnicos(idUsuario).enqueue(new Callback<List<Serie>>() {
+            @Override
+            public void onResponse(@NonNull Call<List<Serie>> call, @NonNull Response<List<Serie>> r) {
+                if (r.isSuccessful() && r.body() != null) {
+                    cb.onSuccess(r.body());
+                } else {
+                    cb.onError("No se encontró historial de ejercicios");
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<List<Serie>> call, @NonNull Throwable t) {
                 cb.onError(t.getMessage());
             }
         });
@@ -63,7 +83,7 @@ public class WorkoutManager {
         }
         api.añadirSerie(s).enqueue(new Callback<SerieResponse>() {
             @Override
-            public void onResponse(Call<SerieResponse> call, Response<SerieResponse> r) {
+            public void onResponse(@NonNull Call<SerieResponse> call, @NonNull Response<SerieResponse> r) {
                 if (r.isSuccessful() && r.body() != null) {
                     cb.onSuccess(r.body());
                 } else {
@@ -72,7 +92,26 @@ public class WorkoutManager {
             }
 
             @Override
-            public void onFailure(Call<SerieResponse> call, Throwable t) {
+            public void onFailure(@NonNull Call<SerieResponse> call, @NonNull Throwable t) {
+                cb.onError(t.getMessage());
+            }
+        });
+    }
+
+    public void finalizarEntrenamiento(Entrenamiento e, WorkoutCallback<Void> cb) {
+        api.finalizarEntrenamiento(e).enqueue(new Callback<Void>() {
+            @Override
+            public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> r) {
+                if (r.isSuccessful()) {
+                    current = null;
+                    cb.onSuccess(null);
+                } else {
+                    cb.onError("Error al finalizar entrenamiento");
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
                 cb.onError(t.getMessage());
             }
         });
@@ -89,12 +128,12 @@ public class WorkoutManager {
     public void obtenerSeries(int idEntrenamiento, WorkoutCallback<List<Serie>> cb) {
         api.obtenerSeries(idEntrenamiento).enqueue(new Callback<List<Serie>>() {
             @Override
-            public void onResponse(Call<List<Serie>> call, Response<List<Serie>> r) {
+            public void onResponse(@NonNull Call<List<Serie>> call, @NonNull Response<List<Serie>> r) {
                 if (r.isSuccessful() && r.body() != null) cb.onSuccess(r.body());
                 else cb.onError("Error al obtener series");
             }
             @Override
-            public void onFailure(Call<List<Serie>> call, Throwable t) { cb.onError(t.getMessage()); }
+            public void onFailure(@NonNull Call<List<Serie>> call, @NonNull Throwable t) { cb.onError(t.getMessage()); }
         });
     }
 

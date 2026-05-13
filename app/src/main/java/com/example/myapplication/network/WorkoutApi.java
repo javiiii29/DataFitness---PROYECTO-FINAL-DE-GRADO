@@ -22,4 +22,10 @@ public interface WorkoutApi {
 
     @POST("api.php?accion=añadir_serie")
     Call<SerieResponse> añadirSerie(@Body Serie serie);
+
+    @GET("api.php?accion=obtener_ejercicios_unicos")
+    Call<List<Serie>> obtenerEjerciciosUnicos(@Query("id_usuario") long idUsuario);
+
+    @POST("api.php?accion=finalizar_entrenamiento")
+    Call<Void> finalizarEntrenamiento(@Body Entrenamiento entrenamiento);
 }

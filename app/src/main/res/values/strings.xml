@@ -65,6 +65,7 @@
     <string name="crateEventBtn">CREAR EVENTO</string>
     <string name="maxParticipantesLabel">MAXIMOS PARTICIPANTES</string>
 
+    <string name="reutiliseSet">REUTILIZAR SERIE</string>
 
     
 </resources>

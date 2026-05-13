@@ -21,7 +21,6 @@ import com.example.myapplication.models.Evento;
 import com.example.myapplication.models.Usuario;
 import com.google.android.material.button.MaterialButton;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class ProfileActivity extends AppCompatActivity implements WorkoutListener {
@@ -44,6 +43,7 @@ public class ProfileActivity extends AppCompatActivity implements WorkoutListene
     }
 
     private void init() {
+        // Inicializamos el manager de autenticación (que ahora tiene las validaciones y hash)
         auth = new AuthManager(this);
         workoutManager = new WorkoutManager();
         communityManager = new CommunityManager();
@@ -59,44 +59,50 @@ public class ProfileActivity extends AppCompatActivity implements WorkoutListene
     private void setupLogout() {
         MaterialButton btnLogout = findViewById(R.id.btnLogout);
         btnLogout.setOnClickListener(v -> {
+            // Cerramos sesión limpiando SharedPreferences
             auth.logout();
+
+            // Volvemos al Login y limpiamos el historial de actividades
             Intent intent = new Intent(this, LoginActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
+
+            // Transición suave
             overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
             finish();
         });
     }
 
     private void load() {
+        // Obtenemos el usuario de la sesión actual
         Usuario u = auth.getCurrentSession();
+
         if (u != null) {
             tvName.setText(u.getNombre());
             tvEmail.setText(u.getEmail());
 
-            // 1. Cargar Entrenamientos del usuario
+            // 1. Cargar Entrenamientos del usuario desde MySQL
             workoutManager.obtenerEntrenamientos(u.getIdUsuario(), new WorkoutManager.WorkoutCallback<List<Entrenamiento>>() {
                 @Override
                 public void onSuccess(List<Entrenamiento> entrenamientos) {
                     tvTotalWorkouts.setText(entrenamientos.size() + " entrenamientos");
 
-                    // Mostramos solo los últimos 5 para el perfil
+                    // Solo los 5 más recientes para no saturar el perfil
                     List<Entrenamiento> ultimosCinco = entrenamientos.size() > 5
                             ? entrenamientos.subList(0, 5)
                             : entrenamientos;
 
-                    // El adapter ahora solo recibe la lista y el listener (sin DAOs)
                     WorkoutAdapter adapter = new WorkoutAdapter(ultimosCinco, ProfileActivity.this);
                     rv.setAdapter(adapter);
                 }
 
                 @Override
                 public void onError(String error) {
-                    Toast.makeText(ProfileActivity.this, "Error entrenos: " + error, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(ProfileActivity.this, "Error en entrenos: " + error, Toast.LENGTH_SHORT).show();
                 }
             });
 
-            // 2. Cargar Eventos para contar los del usuario
+            // 2. Cargar Eventos y filtrar los creados por el usuario
             communityManager.obtenerEventos(new CommunityManager.CommunityCallback<List<Evento>>() {
                 @Override
                 public void onSuccess(List<Evento> eventos) {
@@ -117,6 +123,7 @@ public class ProfileActivity extends AppCompatActivity implements WorkoutListene
         }
     }
 
+    // Métodos de la interfaz WorkoutListener (vacíos por ahora si no hay acciones aquí)
     @Override public void onWorkoutClick(int p) {}
     @Override public void onWorkoutDelete(int p) {}
     @Override public void onWorkoutEdit(int p) {}
@@ -139,6 +146,7 @@ public class ProfileActivity extends AppCompatActivity implements WorkoutListene
             finish();
         });
 
+        // Recargar el perfil al pulsar el icono de perfil
         btnProfile.setOnClickListener(v -> load());
     }
 }

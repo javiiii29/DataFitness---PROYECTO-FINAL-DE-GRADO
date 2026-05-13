@@ -2,7 +2,9 @@ package com.example.myapplication.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.MotionEvent;
 import android.widget.ArrayAdapter;
+import android.widget.DatePicker;
 import android.widget.Spinner;
 import android.widget.Toast;
 
@@ -26,7 +28,8 @@ import retrofit2.Response;
 
 public class RegisterActivity extends AppCompatActivity {
 
-    private TextInputEditText etName, etSurnameOne, etUsername, etEmail, etCity, etCP, etYear, etHeight, etWeight, etPassword;
+    private TextInputEditText etName, etSurnameOne, etUsername, etEmail, etCity, etCP, etHeight, etWeight, etPassword;
+    private DatePicker calendarioDp;
     private Spinner spinnerNivel, spinnerObjetivos;
     private MaterialButton btnReg;
     private AuthManager authManager;
@@ -40,6 +43,7 @@ public class RegisterActivity extends AppCompatActivity {
         initDependencies();
         initViews();
         setupSpinners();
+        setupDatePicker();
 
         btnReg.setOnClickListener(v -> ejecutarRegistro());
     }
@@ -56,13 +60,23 @@ public class RegisterActivity extends AppCompatActivity {
         etEmail = findViewById(R.id.etEmailReg);
         etCity = findViewById(R.id.etCiudadResidencia);
         etCP = findViewById(R.id.etCodigoPostal);
-        etYear = findViewById(R.id.etAnioNacimiento);
+        calendarioDp = findViewById(R.id.calendarioDp);
         etHeight = findViewById(R.id.etAltura);
         etWeight = findViewById(R.id.etPeso);
         etPassword = findViewById(R.id.etPasswordReg);
         spinnerNivel = findViewById(R.id.spinnerNivel);
         spinnerObjetivos = findViewById(R.id.spinnerObjetivos);
         btnReg = findViewById(R.id.btnReg);
+    }
+
+    private void setupDatePicker() {
+        Calendar c = Calendar.getInstance();
+        int year = c.get(Calendar.YEAR) - 18;
+        int month = c.get(Calendar.MONTH);
+        int day = c.get(Calendar.DAY_OF_MONTH);
+
+        calendarioDp.init(year, month, day, null);
+
     }
 
     private void setupSpinners() {
@@ -79,24 +93,48 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     private void ejecutarRegistro() {
-        if (camposVacios()) {
-            Toast.makeText(this, "Por favor, rellena todos los campos", Toast.LENGTH_SHORT).show();
+        String email = Objects.requireNonNull(etEmail.getText()).toString();
+        String password = Objects.requireNonNull(etPassword.getText()).toString();
+        String name = Objects.requireNonNull(etName.getText()).toString();
+
+        String errorAuth = authManager.validarFormulario(email, password);
+
+        if (name.isEmpty()) {
+            etName.setError("El nombre es obligatorio");
             return;
         }
 
+        if (errorAuth != null) {
+            if (errorAuth.contains("correo")) etEmail.setError(errorAuth);
+            else if (errorAuth.contains("Contraseña") || errorAuth.contains("caracteres")) etPassword.setError(errorAuth);
+            else Toast.makeText(this, errorAuth, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (Objects.requireNonNull(etHeight.getText()).toString().isEmpty() ||
+                Objects.requireNonNull(etWeight.getText()).toString().isEmpty()) {
+            Toast.makeText(this, "Completa los datos físicos", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        int selYear = calendarioDp.getYear();
+        int selMonth = calendarioDp.getMonth();
+        int selDay = calendarioDp.getDayOfMonth();
+
         Usuario nuevoUsuario = new Usuario();
-        nuevoUsuario.setNombre(Objects.requireNonNull(etName.getText()).toString());
+        nuevoUsuario.setNombre(name);
         nuevoUsuario.setApellidos(Objects.requireNonNull(etSurnameOne.getText()).toString());
         nuevoUsuario.setUsername(Objects.requireNonNull(etUsername.getText()).toString());
-        nuevoUsuario.setEmail(Objects.requireNonNull(etEmail.getText()).toString());
+        nuevoUsuario.setEmail(email);
         nuevoUsuario.setCiudadResidencia(Objects.requireNonNull(etCity.getText()).toString());
         nuevoUsuario.setCodigoPostal(Objects.requireNonNull(etCP.getText()).toString());
         nuevoUsuario.setNivelExperiencia(spinnerNivel.getSelectedItem().toString());
         nuevoUsuario.setObjetivos(spinnerObjetivos.getSelectedItem().toString());
-        nuevoUsuario.setEstatura(Double.parseDouble(Objects.requireNonNull(etHeight.getText()).toString()));
-        nuevoUsuario.setPeso(Double.parseDouble(Objects.requireNonNull(etWeight.getText()).toString()));
-        nuevoUsuario.setEdad(calcularEdad(Integer.parseInt(Objects.requireNonNull(etYear.getText()).toString())));
-        nuevoUsuario.setPasswordHash(Objects.requireNonNull(etPassword.getText()).toString());
+        nuevoUsuario.setEstatura(Double.parseDouble(etHeight.getText().toString()));
+        nuevoUsuario.setPeso(Double.parseDouble(etWeight.getText().toString()));
+        nuevoUsuario.setEdad(calcularEdad(selYear, selMonth, selDay));
+
+        nuevoUsuario.setPasswordHash(authManager.generarHash(password));
 
         userApi.registrar(nuevoUsuario).enqueue(new Callback<Usuario>() {
             @Override
@@ -120,16 +158,14 @@ public class RegisterActivity extends AppCompatActivity {
         });
     }
 
-    private boolean camposVacios() {
-        return Objects.requireNonNull(etName.getText()).toString().isEmpty() ||
-                Objects.requireNonNull(etEmail.getText()).toString().isEmpty() ||
-                Objects.requireNonNull(etPassword.getText()).toString().isEmpty() ||
-                Objects.requireNonNull(etHeight.getText()).toString().isEmpty() ||
-                Objects.requireNonNull(etWeight.getText()).toString().isEmpty();
-    }
+    private int calcularEdad(int year, int month, int day) {
+        Calendar hoy = Calendar.getInstance();
+        int edad = hoy.get(Calendar.YEAR) - year;
 
-    private int calcularEdad(int anioNacimiento) {
-        int anioActual = Calendar.getInstance().get(Calendar.YEAR);
-        return anioActual - anioNacimiento;
+        if (hoy.get(Calendar.MONTH) < month || (hoy.get(Calendar.MONTH) == month && hoy.get(Calendar.DAY_OF_MONTH) < day)) {
+            edad--;
+        }
+
+        return edad;
     }
 }

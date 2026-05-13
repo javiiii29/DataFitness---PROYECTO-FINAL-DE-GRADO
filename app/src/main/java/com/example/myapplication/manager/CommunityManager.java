@@ -1,5 +1,7 @@
 package com.example.myapplication.manager;
 
+import androidx.annotation.NonNull;
+
 import com.example.myapplication.models.AsistenciaResponse;
 import com.example.myapplication.models.Evento;
 import com.example.myapplication.models.Participacion;
@@ -25,7 +27,7 @@ public class CommunityManager {
     public void obtenerEventos(CommunityCallback<List<Evento>> callback) {
         eventApi.obtenerEventos().enqueue(new Callback<List<Evento>>() {
             @Override
-            public void onResponse(Call<List<Evento>> call, Response<List<Evento>> response) {
+            public void onResponse(@NonNull Call<List<Evento>> call, @NonNull Response<List<Evento>> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     callback.onSuccess(response.body());
                 } else {
@@ -34,7 +36,7 @@ public class CommunityManager {
             }
 
             @Override
-            public void onFailure(Call<List<Evento>> call, Throwable t) {
+            public void onFailure(@NonNull Call<List<Evento>> call, @NonNull Throwable t) {
                 callback.onError(t.getMessage());
             }
         });
@@ -43,7 +45,7 @@ public class CommunityManager {
     public void crearEvento(Evento e, CommunityCallback<Evento> callback) {
         eventApi.crearEvento(e).enqueue(new Callback<Evento>() {
             @Override
-            public void onResponse(Call<Evento> call, Response<Evento> response) {
+            public void onResponse(@NonNull Call<Evento> call, @NonNull Response<Evento> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     callback.onSuccess(response.body());
                 } else {
@@ -52,7 +54,7 @@ public class CommunityManager {
             }
 
             @Override
-            public void onFailure(Call<Evento> call, Throwable t) {
+            public void onFailure(@NonNull Call<Evento> call, @NonNull Throwable t) {
                 callback.onError(t.getMessage());
             }
         });
@@ -62,7 +64,7 @@ public class CommunityManager {
         Participacion p = new Participacion(idEvento, idUsuario);
         participacionApi.apuntarse(p).enqueue(new Callback<Void>() {
             @Override
-            public void onResponse(Call<Void> call, Response<Void> response) {
+            public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
                 if (response.isSuccessful()) {
                     callback.onSuccess(null);
                 } else {
@@ -71,7 +73,7 @@ public class CommunityManager {
             }
 
             @Override
-            public void onFailure(Call<Void> call, Throwable t) {
+            public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
                 callback.onError(t.getMessage());
             }
         });
@@ -80,7 +82,7 @@ public class CommunityManager {
     public void verificarAsistencia(int idEvento, long idUsuario, CommunityCallback<Boolean> callback) {
         participacionApi.verificar(idEvento, idUsuario).enqueue(new Callback<AsistenciaResponse>() {
             @Override
-            public void onResponse(Call<AsistenciaResponse> call, Response<AsistenciaResponse> response) {
+            public void onResponse(@NonNull Call<AsistenciaResponse> call, @NonNull Response<AsistenciaResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     callback.onSuccess(response.body().isAsiste());
                 } else {
@@ -95,23 +97,6 @@ public class CommunityManager {
         });
     }
 
-    public void desapuntarse(int idEvento, long idUsuario, CommunityCallback<Void> callback) {
-        participacionApi.desapuntarse(idEvento, idUsuario).enqueue(new Callback<Void>() {
-            @Override
-            public void onResponse(Call<Void> call, Response<Void> response) {
-                if (response.isSuccessful()) {
-                    callback.onSuccess(null);
-                } else {
-                    callback.onError("Error al desapuntarse");
-                }
-            }
-
-            @Override
-            public void onFailure(Call<Void> call, Throwable t) {
-                callback.onError(t.getMessage());
-            }
-        });
-    }
 
     public interface CommunityCallback<T> {
         void onSuccess(T result);
