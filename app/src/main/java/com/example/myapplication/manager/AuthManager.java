@@ -34,9 +34,6 @@ public class AuthManager {
         return hash.getResult();
     }
 
-    public boolean verificarPassword(String passPlana, String hashDb) {
-        return Password.check(passPlana, hashDb).withBcrypt();
-    }
 
     public void saveSession(Usuario u) {
         currentSession = u;

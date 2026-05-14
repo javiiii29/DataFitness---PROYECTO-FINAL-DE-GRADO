@@ -68,12 +68,6 @@ public class Usuario {
         this.idioma = idioma;
     }
 
-    public void actualizarDatosBiometricos(Double peso, Double estatura, String objetivos) {
-        this.peso = peso;
-        this.estatura = estatura;
-        this.objetivos = objetivos;
-    }
-
     public Long getIdUsuario() {
         return idUsuario;
     }

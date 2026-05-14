@@ -80,7 +80,7 @@ public class CommunityManager {
     }
 
     public void verificarAsistencia(int idEvento, long idUsuario, CommunityCallback<Boolean> callback) {
-        participacionApi.verificar(idEvento, idUsuario).enqueue(new Callback<AsistenciaResponse>() {
+        participacionApi.verificar(idEvento, idUsuario).enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<AsistenciaResponse> call, @NonNull Response<AsistenciaResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {

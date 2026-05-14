@@ -16,6 +16,4 @@ public interface ParticipacionApi {
     @GET("api.php?accion=verificar_asistencia")
     Call<AsistenciaResponse> verificar(@Query("id_evento") int idEvento, @Query("id_usuario") long idUsuario);
 
-    @DELETE("api.php?accion=desapuntarse_evento")
-    Call<Void> desapuntarse(@Query("id_evento") int idEvento, @Query("id_usuario") long idUsuario);
 }

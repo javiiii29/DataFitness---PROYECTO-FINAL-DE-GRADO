@@ -111,6 +111,7 @@ public class StartWorkoutActivity extends AppCompatActivity implements SerieList
             workoutManager.crearEntrenamiento(e, new WorkoutManager.WorkoutCallback<Entrenamiento>() {
                 @Override
                 public void onSuccess(Entrenamiento result) {
+
                 }
 
                 @Override
