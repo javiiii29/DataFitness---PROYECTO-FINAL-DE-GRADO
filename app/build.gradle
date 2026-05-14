@@ -26,6 +26,9 @@ android {
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
     }
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
 }
 
 dependencies {
@@ -35,25 +38,25 @@ dependencies {
     implementation libs.activity
     implementation libs.constraintlayout
     implementation libs.cardview
+    implementation libs.ext.junit
     testImplementation libs.junit
     androidTestImplementation libs.ext.junit
     androidTestImplementation libs.espresso.core
     implementation libs.material.v1110
 
+    //DEPENDENCIAS API
     implementation libs.retrofit
     implementation libs.converter.gson
     implementation libs.logging.interceptor
 
 
-    //ENCRIPTACION DE LIBRERIAS
+    //ENCRIPTACION DE CONTRASEÑAS
     implementation libs.password4j
 
     //MYSQL
     implementation libs.mysql.connector.java
 
-    //GRAFICOS
-    //implementation libs.v3.x.x
-
-    //MULTIMEDIA
-    //implementation libs.glide
+    testImplementation libs.junit
+    testImplementation libs.mockwebserver
+    testImplementation libs.mockito.core
 }
