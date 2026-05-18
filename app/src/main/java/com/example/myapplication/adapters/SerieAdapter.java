@@ -3,14 +3,17 @@ package com.example.myapplication.adapters;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.example.myapplication.R;
 import com.example.myapplication.models.Serie;
+
 import java.util.List;
 
 public class SerieAdapter extends RecyclerView.Adapter<SerieViewHolder> {
-    private List<Serie> listaSeries;
+    private final List<Serie> listaSeries;
     private final SerieListener listener;
 
     public SerieAdapter(List<Serie> listaSeries, SerieListener listener) {
@@ -49,8 +52,4 @@ public class SerieAdapter extends RecyclerView.Adapter<SerieViewHolder> {
         return listaSeries.size();
     }
 
-    public void actualizarDatos(List<Serie> nuevasSeries) {
-        this.listaSeries = nuevasSeries;
-        //notifyDataSetChanged();
-    }
 }

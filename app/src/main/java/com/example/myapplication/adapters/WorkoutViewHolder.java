@@ -9,7 +9,7 @@ import com.example.myapplication.R;
 
 public class WorkoutViewHolder extends RecyclerView.ViewHolder {
     public TextView tvTitle, tvDescription, tvSeries, tvTime;
-    public ImageView ivDelete, ivStar, ivEdit;
+    public ImageView ivDelete;
 
     public WorkoutViewHolder(@NonNull View itemView) {
         super(itemView);

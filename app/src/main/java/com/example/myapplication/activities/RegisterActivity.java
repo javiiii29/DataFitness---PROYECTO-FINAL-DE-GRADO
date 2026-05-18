@@ -106,7 +106,8 @@ public class RegisterActivity extends AppCompatActivity {
 
         if (errorAuth != null) {
             if (errorAuth.contains("correo")) etEmail.setError(errorAuth);
-            else if (errorAuth.contains("Contraseña") || errorAuth.contains("caracteres")) etPassword.setError(errorAuth);
+            else if (errorAuth.contains("Contraseña") || errorAuth.contains("caracteres"))
+                etPassword.setError(errorAuth);
             else Toast.makeText(this, errorAuth, Toast.LENGTH_SHORT).show();
             return;
         }
@@ -136,7 +137,7 @@ public class RegisterActivity extends AppCompatActivity {
 
         nuevoUsuario.setPasswordHash(authManager.generarHash(password));
 
-        userApi.registrar(nuevoUsuario).enqueue(new Callback<Usuario>() {
+        userApi.registrar(nuevoUsuario).enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<Usuario> call, Response<Usuario> response) {
                 if (response.isSuccessful() && response.body() != null) {

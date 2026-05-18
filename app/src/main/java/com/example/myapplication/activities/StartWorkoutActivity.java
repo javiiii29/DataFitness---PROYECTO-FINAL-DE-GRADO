@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 
 public class StartWorkoutActivity extends AppCompatActivity implements SerieListener {
 
@@ -83,7 +84,7 @@ public class StartWorkoutActivity extends AppCompatActivity implements SerieList
 
     private void actualizarLista() {
         if (workoutManager.getCurrent() != null) {
-            workoutManager.obtenerSeries(workoutManager.getCurrent().getIdEntrenamiento(), new WorkoutManager.WorkoutCallback<List<Serie>>() {
+            workoutManager.obtenerSeries(workoutManager.getCurrent().getIdEntrenamiento(), new WorkoutManager.WorkoutCallback<>() {
                 @Override
                 public void onSuccess(List<Serie> result) {
                     listaSeries.clear();
@@ -133,10 +134,10 @@ public class StartWorkoutActivity extends AppCompatActivity implements SerieList
         btnSave.setOnClickListener(v -> {
             if (workoutManager.getCurrent() != null) {
                 Entrenamiento e = workoutManager.getCurrent();
-                e.setNombre(etName.getText().toString());
-                e.setComentarios(etSensaciones.getText().toString());
+                e.setNombre(Objects.requireNonNull(etName.getText()).toString());
+                e.setComentarios(Objects.requireNonNull(etSensaciones.getText()).toString());
 
-                workoutManager.finalizarEntrenamiento(e, new WorkoutManager.WorkoutCallback<Void>() {
+                workoutManager.finalizarEntrenamiento(e, new WorkoutManager.WorkoutCallback<>() {
                     @Override
                     public void onSuccess(Void result) {
                         Toast.makeText(StartWorkoutActivity.this, "¡Entrenamiento guardado!", Toast.LENGTH_SHORT).show();

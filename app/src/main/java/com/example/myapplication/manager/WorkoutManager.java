@@ -24,7 +24,7 @@ public class WorkoutManager {
     }
 
     public void obtenerEntrenamientos(long idUsuario, WorkoutCallback<List<Entrenamiento>> cb) {
-        api.obtenerEntrenamientos(idUsuario).enqueue(new Callback<List<Entrenamiento>>() {
+        api.obtenerEntrenamientos(idUsuario).enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<List<Entrenamiento>> call, @NonNull Response<List<Entrenamiento>> r) {
                 if (r.isSuccessful() && r.body() != null) {
@@ -42,7 +42,7 @@ public class WorkoutManager {
     }
 
     public void crearEntrenamiento(Entrenamiento e, WorkoutCallback<Entrenamiento> cb) {
-        api.crearEntrenamiento(e).enqueue(new Callback<Entrenamiento>() {
+        api.crearEntrenamiento(e).enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<Entrenamiento> call, @NonNull Response<Entrenamiento> r) {
                 if (r.isSuccessful() && r.body() != null) {
@@ -61,7 +61,7 @@ public class WorkoutManager {
     }
 
     public void obtenerEjerciciosUnicos(long idUsuario, WorkoutCallback<List<Serie>> cb) {
-        api.obtenerEjerciciosUnicos(idUsuario).enqueue(new Callback<List<Serie>>() {
+        api.obtenerEjerciciosUnicos(idUsuario).enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<List<Serie>> call, @NonNull Response<List<Serie>> r) {
                 if (r.isSuccessful() && r.body() != null) {
@@ -82,7 +82,7 @@ public class WorkoutManager {
         if (current != null) {
             s.setIdEntrenamiento(current.getIdEntrenamiento());
         }
-        api.añadirSerie(s).enqueue(new Callback<SerieResponse>() {
+        api.añadirSerie(s).enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<SerieResponse> call, @NonNull Response<SerieResponse> r) {
                 if (r.isSuccessful() && r.body() != null) {
@@ -100,7 +100,7 @@ public class WorkoutManager {
     }
 
     public void finalizarEntrenamiento(Entrenamiento e, WorkoutCallback<Void> cb) {
-        api.finalizarEntrenamiento(e).enqueue(new Callback<Void>() {
+        api.finalizarEntrenamiento(e).enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> r) {
                 if (r.isSuccessful()) {
@@ -127,7 +127,7 @@ public class WorkoutManager {
     }
 
     public void obtenerSeries(int idEntrenamiento, WorkoutCallback<List<Serie>> cb) {
-        api.obtenerSeries(idEntrenamiento).enqueue(new Callback<List<Serie>>() {
+        api.obtenerSeries(idEntrenamiento).enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<List<Serie>> call, @NonNull Response<List<Serie>> r) {
                 if (r.isSuccessful() && r.body() != null) cb.onSuccess(r.body());
@@ -159,6 +159,41 @@ public class WorkoutManager {
         });
     }
 
+    public void eliminarEntrenamiento(int idEntrenamiento, WorkoutCallback<Void> cb) {
+        api.eliminarEntrenamiento(idEntrenamiento).enqueue(new Callback<>() {
+            @Override
+            public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> r) {
+                if (r.isSuccessful()) {
+                    cb.onSuccess(null);
+                } else {
+                    cb.onError("Error al eliminar entrenamiento");
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
+                cb.onError(t.getMessage());
+            }
+        });
+    }
+
+    public void eliminarSerie(int idSerie, WorkoutCallback<Void> cb) {
+        api.eliminarSerie(idSerie).enqueue(new Callback<>() {
+            @Override
+            public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> r) {
+                if (r.isSuccessful()) {
+                    cb.onSuccess(null);
+                } else {
+                    cb.onError("Error al eliminar serie");
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<Void> call, @NonNull Throwable t) {
+                cb.onError(t.getMessage());
+            }
+        });
+    }
 
     public interface WorkoutCallback<T> {
         void onSuccess(T result);

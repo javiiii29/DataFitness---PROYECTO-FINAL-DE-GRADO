@@ -6,8 +6,10 @@ import com.example.myapplication.models.SerieResponse;
 import com.example.myapplication.models.VerificarHoyResponse;
 
 import java.util.List;
+
 import retrofit2.Call;
 import retrofit2.http.Body;
+import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.Query;
@@ -37,4 +39,9 @@ public interface WorkoutApi {
             @Query("fecha") String fecha
     );
 
+    @DELETE("api.php?accion=eliminar_entrenamiento")
+    Call<Void> eliminarEntrenamiento(@Query("id_entrenamiento") int idEntrenamiento);
+
+    @DELETE("api.php?accion=eliminar_serie")
+    Call<Void> eliminarSerie(@Query("id_serie") int idSerie);
 }

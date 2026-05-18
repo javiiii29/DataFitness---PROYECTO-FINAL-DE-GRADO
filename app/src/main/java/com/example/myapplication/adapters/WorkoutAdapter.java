@@ -43,11 +43,17 @@ public class WorkoutAdapter extends RecyclerView.Adapter<WorkoutViewHolder> {
         holder.tvTime.setText(tiempoFormateado);
 
         holder.itemView.setOnClickListener(v -> {
-            if (listener != null) listener.onWorkoutClick(holder.getLayoutPosition());
+            int pos = holder.getBindingAdapterPosition();
+            if (listener != null && pos != RecyclerView.NO_POSITION) {
+                listener.onWorkoutClick(pos);
+            }
         });
 
         holder.ivDelete.setOnClickListener(v -> {
-            if (listener != null) listener.onWorkoutDelete(holder.getLayoutPosition());
+            int pos = holder.getBindingAdapterPosition();
+            if (listener != null && pos != RecyclerView.NO_POSITION) {
+                listener.onWorkoutDelete(pos);
+            }
         });
 
     }
@@ -57,8 +63,4 @@ public class WorkoutAdapter extends RecyclerView.Adapter<WorkoutViewHolder> {
         return listaEntrenamientos.size();
     }
 
-    public void actualizarDatos(List<Entrenamiento> nuevosDatos) {
-        this.listaEntrenamientos = nuevosDatos;
-        //notifyDataSetChanged();
-    }
 }

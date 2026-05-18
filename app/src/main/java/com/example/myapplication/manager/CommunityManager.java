@@ -25,7 +25,7 @@ public class CommunityManager {
     }
 
     public void obtenerEventos(CommunityCallback<List<Evento>> callback) {
-        eventApi.obtenerEventos().enqueue(new Callback<List<Evento>>() {
+        eventApi.obtenerEventos().enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<List<Evento>> call, @NonNull Response<List<Evento>> response) {
                 if (response.isSuccessful() && response.body() != null) {
@@ -91,7 +91,7 @@ public class CommunityManager {
             }
 
             @Override
-            public void onFailure(Call<AsistenciaResponse> call, Throwable t) {
+            public void onFailure(@NonNull Call<AsistenciaResponse> call, @NonNull Throwable t) {
                 callback.onError(t.getMessage());
             }
         });

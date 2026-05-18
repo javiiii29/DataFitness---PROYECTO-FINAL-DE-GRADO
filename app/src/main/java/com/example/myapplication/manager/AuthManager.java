@@ -3,6 +3,7 @@ package com.example.myapplication.manager;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Patterns;
+
 import com.example.myapplication.models.Usuario;
 import com.google.gson.Gson;
 import com.password4j.Hash;

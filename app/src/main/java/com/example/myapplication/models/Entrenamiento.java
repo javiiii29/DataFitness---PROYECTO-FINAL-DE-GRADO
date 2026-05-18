@@ -79,7 +79,4 @@ public class Entrenamiento {
         return tiempoTotal;
     }
 
-    public void setTiempoTotal(int tiempoTotal) {
-        this.tiempoTotal = tiempoTotal;
-    }
 }

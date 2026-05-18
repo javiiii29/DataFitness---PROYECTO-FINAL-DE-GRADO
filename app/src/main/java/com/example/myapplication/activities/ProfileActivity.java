@@ -113,8 +113,12 @@ public class ProfileActivity extends AppCompatActivity implements WorkoutListene
         }
     }
 
-    @Override public void onWorkoutClick(int p) {}
-    @Override public void onWorkoutDelete(int p) {}
+    @Override public void onWorkoutClick(int p) {
+
+    }
+    @Override public void onWorkoutDelete(int p) {
+
+    }
 
     private void setupNavigation() {
         ImageView btnWorkout = findViewById(R.id.menuWorkout);

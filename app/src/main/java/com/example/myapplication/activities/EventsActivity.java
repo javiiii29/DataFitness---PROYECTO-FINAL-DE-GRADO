@@ -55,7 +55,6 @@ public class EventsActivity extends AppCompatActivity implements EventListener {
         });
 
         btnHome.setOnClickListener(v -> {
-            // Ya estamos en esta activity, pero si quieres refrescar:
             loadEvents();
         });
 
@@ -94,7 +93,6 @@ public class EventsActivity extends AppCompatActivity implements EventListener {
         if (listaEventos != null && position < listaEventos.size()) {
             Evento e = listaEventos.get(position);
             Intent i = new Intent(this, ViewEventActivity.class);
-            // Pasamos el ID del evento (ahora es Long por el modelo nuevo)
             i.putExtra("ID_EVENTO", e.getIdEvento());
             startActivity(i);
             overridePendingTransition(R.anim.fade_in, R.anim.fade_out);

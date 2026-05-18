@@ -62,7 +62,7 @@ public class WorkoutHistoryActivity extends AppCompatActivity implements Workout
     private void actualizarLista() {
         Usuario user = authManager.getCurrentSession();
         if (user != null) {
-            workoutManager.obtenerEntrenamientos(user.getIdUsuario(), new WorkoutManager.WorkoutCallback<List<Entrenamiento>>() {
+            workoutManager.obtenerEntrenamientos(user.getIdUsuario(), new WorkoutManager.WorkoutCallback<>() {
                 @Override
                 public void onSuccess(List<Entrenamiento> result) {
                     listaEntrenamientos.clear();
@@ -86,6 +86,19 @@ public class WorkoutHistoryActivity extends AppCompatActivity implements Workout
 
     @Override
     public void onWorkoutDelete(int position) {
-        Toast.makeText(this, "Borrado no disponible en el API actual", Toast.LENGTH_SHORT).show();
+        Entrenamiento e = listaEntrenamientos.get(position);
+        workoutManager.eliminarEntrenamiento(e.getIdEntrenamiento(), new WorkoutManager.WorkoutCallback<>() {
+            @Override
+            public void onSuccess(Void result) {
+                listaEntrenamientos.remove(position);
+                adapter.notifyItemRemoved(position);
+                Toast.makeText(WorkoutHistoryActivity.this, "Entrenamiento eliminado", Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onError(String error) {
+                Toast.makeText(WorkoutHistoryActivity.this, "Error: " + error, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 }

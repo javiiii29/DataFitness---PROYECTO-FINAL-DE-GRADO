@@ -45,7 +45,9 @@ public class EventoAdapter extends RecyclerView.Adapter<EventoViewHolder> {
             holder.tvOrganizador.setText("Org: Usuario " + e.getIdUsuario());
         }
 
-        holder.itemView.setOnClickListener(v -> listener.onEventClick(holder.getAdapterPosition()));
+        holder.itemView.setOnClickListener(v -> {
+            listener.onEventClick(holder.getAdapterPosition());
+        });
     }
 
     @Override
