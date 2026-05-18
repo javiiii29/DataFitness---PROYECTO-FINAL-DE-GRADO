@@ -38,7 +38,12 @@ public class WorkoutMenuActivity extends AppCompatActivity {
         initDependencies();
         initViews();
         setupClickListeners();
-        marcarActividadHoy();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        cargarActividadSemanal();
     }
 
     private void initDependencies() {
@@ -61,44 +66,57 @@ public class WorkoutMenuActivity extends AppCompatActivity {
         tvDomingo = findViewById(R.id.tvDomingo);
     }
 
-    private void marcarActividadHoy() {
+    private void cargarActividadSemanal() {
         Usuario user = authManager.getCurrentSession();
         if (user == null) return;
 
         Calendar calendar = Calendar.getInstance();
+        calendar.setFirstDayOfWeek(Calendar.MONDAY);
+        calendar.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY);
 
-        // Cambiamos el formato para que coincida con tu BD
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
-        String fechaHoy = sdf.format(calendar.getTime());
 
-        int diaSemana = calendar.get(Calendar.DAY_OF_WEEK);
-        TextView tvHoy = getTextViewDia(diaSemana);
+        for (int i = 0; i < 7; i++) {
+            String fechaDia = sdf.format(calendar.getTime());
+            int dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK);
+            TextView tvDia = getTextViewDia(dayOfWeek);
 
-        workoutManager.verificarHoy(user.getIdUsuario(), fechaHoy, new WorkoutManager.WorkoutCallback<Boolean>() {
-            @Override
-            public void onSuccess(Boolean entrenado) {
-                if (entrenado && tvHoy != null) {
-                    tvHoy.setBackgroundColor(Color.parseColor("#81C784"));
+            workoutManager.verificarHoy(user.getIdUsuario(), fechaDia, new WorkoutManager.WorkoutCallback<Boolean>() {
+                @Override
+                public void onSuccess(Boolean entrenado) {
+                    if (entrenado && tvDia != null) {
+                        tvDia.setBackgroundColor(Color.parseColor("#81C784"));
+                    }
                 }
-            }
 
-            @Override
-            public void onError(String error) {
-                android.util.Log.e("DATA_FITNESS", "Error: " + error);
-            }
-        });
+                @Override
+                public void onError(String error) {
+                    android.util.Log.e("DATA_FITNESS", "Error: " + error);
+                }
+            });
+
+            calendar.add(Calendar.DATE, 1);
+        }
     }
 
     private TextView getTextViewDia(int dayOfWeek) {
         switch (dayOfWeek) {
-            case Calendar.MONDAY: return tvLunes;
-            case Calendar.TUESDAY: return tvMartes;
-            case Calendar.WEDNESDAY: return tvMiercoles;
-            case Calendar.THURSDAY: return tvJueves;
-            case Calendar.FRIDAY: return tvViernes;
-            case Calendar.SATURDAY: return tvSabado;
-            case Calendar.SUNDAY: return tvDomingo;
-            default: return null;
+            case Calendar.MONDAY:
+                return tvLunes;
+            case Calendar.TUESDAY:
+                return tvMartes;
+            case Calendar.WEDNESDAY:
+                return tvMiercoles;
+            case Calendar.THURSDAY:
+                return tvJueves;
+            case Calendar.FRIDAY:
+                return tvViernes;
+            case Calendar.SATURDAY:
+                return tvSabado;
+            case Calendar.SUNDAY:
+                return tvDomingo;
+            default:
+                return null;
         }
     }
 

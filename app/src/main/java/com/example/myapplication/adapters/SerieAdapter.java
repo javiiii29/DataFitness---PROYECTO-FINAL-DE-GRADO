@@ -37,12 +37,6 @@ public class SerieAdapter extends RecyclerView.Adapter<SerieViewHolder> {
             }
         });
 
-        holder.ivEdit.setOnClickListener(v -> {
-            if (listener != null) {
-                listener.onSerieEdit(holder.getLayoutPosition());
-            }
-        });
-
         holder.ivDelete.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onSerieDelete(holder.getLayoutPosition());
@@ -57,6 +51,6 @@ public class SerieAdapter extends RecyclerView.Adapter<SerieViewHolder> {
 
     public void actualizarDatos(List<Serie> nuevasSeries) {
         this.listaSeries = nuevasSeries;
-        notifyDataSetChanged();
+        //notifyDataSetChanged();
     }
 }

@@ -133,8 +133,11 @@ public class WorkoutManager {
                 if (r.isSuccessful() && r.body() != null) cb.onSuccess(r.body());
                 else cb.onError("Error al obtener series");
             }
+
             @Override
-            public void onFailure(@NonNull Call<List<Serie>> call, @NonNull Throwable t) { cb.onError(t.getMessage()); }
+            public void onFailure(@NonNull Call<List<Serie>> call, @NonNull Throwable t) {
+                cb.onError(t.getMessage());
+            }
         });
     }
 
@@ -159,6 +162,7 @@ public class WorkoutManager {
 
     public interface WorkoutCallback<T> {
         void onSuccess(T result);
+
         void onError(String error);
     }
 }

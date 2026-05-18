@@ -11,7 +11,6 @@ import com.example.myapplication.R;
 
 public class EventoViewHolder extends RecyclerView.ViewHolder {
     public TextView tvTitulo, tvFechaHora, tvOrganizador, tvDesc, tvParticipantes, tvLocalizacion;
-    public ImageView ivStar;
 
     public EventoViewHolder(@NonNull View v) {
         super(v);
@@ -21,6 +20,5 @@ public class EventoViewHolder extends RecyclerView.ViewHolder {
         tvDesc = v.findViewById(R.id.eventDescriptionTv);
         tvParticipantes = v.findViewById(R.id.maxParticipantesTv);
         tvLocalizacion = v.findViewById(R.id.localizacionTv);
-        ivStar = v.findViewById(R.id.saveEventIv);
     }
 }

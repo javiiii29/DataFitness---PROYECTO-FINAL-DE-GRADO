@@ -2,7 +2,6 @@ package com.example.myapplication.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.ArrayAdapter;
 import android.widget.ImageView;
 import android.widget.Toast;
 
@@ -87,8 +86,9 @@ public class StartWorkoutActivity extends AppCompatActivity implements SerieList
             workoutManager.obtenerSeries(workoutManager.getCurrent().getIdEntrenamiento(), new WorkoutManager.WorkoutCallback<List<Serie>>() {
                 @Override
                 public void onSuccess(List<Serie> result) {
-                    listaSeries = result;
-                    adapter.actualizarDatos(listaSeries);
+                    listaSeries.clear();
+                    listaSeries.addAll(result);
+                    adapter.notifyDataSetChanged();
                 }
 
                 @Override
@@ -237,8 +237,5 @@ public class StartWorkoutActivity extends AppCompatActivity implements SerieList
         Toast.makeText(this, "Eliminar serie no disponible en API", Toast.LENGTH_SHORT).show();
     }
 
-    @Override
-    public void onSerieEdit(int position) {
-        Toast.makeText(this, "Función próximamente", Toast.LENGTH_SHORT).show();
-    }
+
 }

@@ -14,7 +14,7 @@ import java.util.List;
 
 public class WorkoutAdapter extends RecyclerView.Adapter<WorkoutViewHolder> {
     private List<Entrenamiento> listaEntrenamientos;
-    private WorkoutListener listener;
+    private final WorkoutListener listener;
 
     public WorkoutAdapter(List<Entrenamiento> listaEntrenamientos, WorkoutListener listener) {
         this.listaEntrenamientos = listaEntrenamientos;
@@ -50,13 +50,6 @@ public class WorkoutAdapter extends RecyclerView.Adapter<WorkoutViewHolder> {
             if (listener != null) listener.onWorkoutDelete(holder.getLayoutPosition());
         });
 
-        holder.ivEdit.setOnClickListener(v -> {
-            if (listener != null) listener.onWorkoutEdit(holder.getLayoutPosition());
-        });
-
-        holder.ivStar.setOnClickListener(v -> {
-            if (listener != null) listener.onWorkoutStar(holder.getLayoutPosition());
-        });
     }
 
     @Override
@@ -66,6 +59,6 @@ public class WorkoutAdapter extends RecyclerView.Adapter<WorkoutViewHolder> {
 
     public void actualizarDatos(List<Entrenamiento> nuevosDatos) {
         this.listaEntrenamientos = nuevosDatos;
-        notifyDataSetChanged();
+        //notifyDataSetChanged();
     }
 }

@@ -18,7 +18,5 @@ public class WorkoutViewHolder extends RecyclerView.ViewHolder {
         tvSeries = itemView.findViewById(R.id.numberSeries);
         tvTime = itemView.findViewById(R.id.tiempoEntreno);
         ivDelete = itemView.findViewById(R.id.ivDeleteWorkout);
-        ivStar = itemView.findViewById(R.id.ivStarWorkout);
-        ivEdit = itemView.findViewById(R.id.ivEditWorkout);
     }
 }

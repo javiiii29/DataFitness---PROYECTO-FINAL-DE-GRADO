@@ -46,7 +46,7 @@ public class WorkoutHistoryActivity extends AppCompatActivity implements Workout
     private void initViews() {
         recyclerView = findViewById(R.id.entrenosRv);
         ImageView btnBack = findViewById(R.id.btnBack);
-        btnBack.setOnClickListener(v ->{
+        btnBack.setOnClickListener(v -> {
             overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
             finish();
         });
@@ -65,8 +65,9 @@ public class WorkoutHistoryActivity extends AppCompatActivity implements Workout
             workoutManager.obtenerEntrenamientos(user.getIdUsuario(), new WorkoutManager.WorkoutCallback<List<Entrenamiento>>() {
                 @Override
                 public void onSuccess(List<Entrenamiento> result) {
-                    listaEntrenamientos = result;
-                    adapter.actualizarDatos(listaEntrenamientos);
+                    listaEntrenamientos.clear();
+                    listaEntrenamientos.addAll(result);
+                    adapter.notifyDataSetChanged();
                 }
 
                 @Override
@@ -86,15 +87,5 @@ public class WorkoutHistoryActivity extends AppCompatActivity implements Workout
     @Override
     public void onWorkoutDelete(int position) {
         Toast.makeText(this, "Borrado no disponible en el API actual", Toast.LENGTH_SHORT).show();
-    }
-
-    @Override
-    public void onWorkoutEdit(int position) {
-        Toast.makeText(this, "Editar próximamente", Toast.LENGTH_SHORT).show();
-    }
-
-    @Override
-    public void onWorkoutStar(int position) {
-        Toast.makeText(this, "Añadido a favoritos", Toast.LENGTH_SHORT).show();
     }
 }

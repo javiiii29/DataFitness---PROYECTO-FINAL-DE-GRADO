@@ -14,7 +14,6 @@ public class SerieViewHolder extends RecyclerView.ViewHolder {
     public SerieViewHolder(@NonNull View itemView) {
         super(itemView);
         tvNombre = itemView.findViewById(R.id.tvNombreSerie);
-        ivEdit = itemView.findViewById(R.id.imageView);
         ivDelete = itemView.findViewById(R.id.imageView2);
     }
 }

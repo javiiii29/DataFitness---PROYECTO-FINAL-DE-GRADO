@@ -43,7 +43,7 @@ public class CommunityManager {
     }
 
     public void crearEvento(Evento e, CommunityCallback<Evento> callback) {
-        eventApi.crearEvento(e).enqueue(new Callback<Evento>() {
+        eventApi.crearEvento(e).enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<Evento> call, @NonNull Response<Evento> response) {
                 if (response.isSuccessful() && response.body() != null) {
@@ -62,7 +62,7 @@ public class CommunityManager {
 
     public void apuntarseAEvento(int idEvento, long idUsuario, CommunityCallback<Void> callback) {
         Participacion p = new Participacion(idEvento, idUsuario);
-        participacionApi.apuntarse(p).enqueue(new Callback<Void>() {
+        participacionApi.apuntarse(p).enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
                 if (response.isSuccessful()) {
