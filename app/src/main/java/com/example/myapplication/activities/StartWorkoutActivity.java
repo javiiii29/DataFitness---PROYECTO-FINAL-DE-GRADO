@@ -109,7 +109,7 @@ public class StartWorkoutActivity extends AppCompatActivity implements SerieList
             e.setComentarios("");
             e.setFecha(new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(new Date()));
 
-            workoutManager.crearEntrenamiento(e, new WorkoutManager.WorkoutCallback<Entrenamiento>() {
+            workoutManager.crearEntrenamiento(e, new WorkoutManager.WorkoutCallback<>() {
                 @Override
                 public void onSuccess(Entrenamiento result) {
 
@@ -163,7 +163,7 @@ public class StartWorkoutActivity extends AppCompatActivity implements SerieList
         Usuario user = authManager.getCurrentSession();
         if (user == null) return;
 
-        workoutManager.obtenerEjerciciosUnicos(user.getIdUsuario(), new WorkoutManager.WorkoutCallback<List<Serie>>() {
+        workoutManager.obtenerEjerciciosUnicos(user.getIdUsuario(), new WorkoutManager.WorkoutCallback<>() {
             @Override
             public void onSuccess(List<Serie> result) {
                 if (result.isEmpty()) {
@@ -201,7 +201,7 @@ public class StartWorkoutActivity extends AppCompatActivity implements SerieList
         nuevaSerie.setRecuperacion(serieVieja.getRecuperacion());
         nuevaSerie.setIdEntrenamiento(workoutManager.getCurrent().getIdEntrenamiento());
 
-        workoutManager.añadirSerie(nuevaSerie, new WorkoutManager.WorkoutCallback<SerieResponse>() {
+        workoutManager.añadirSerie(nuevaSerie, new WorkoutManager.WorkoutCallback<>() {
             @Override
             public void onSuccess(SerieResponse result) {
                 Toast.makeText(StartWorkoutActivity.this, "Serie replicada", Toast.LENGTH_SHORT).show();
@@ -235,8 +235,19 @@ public class StartWorkoutActivity extends AppCompatActivity implements SerieList
 
     @Override
     public void onSerieDelete(int position) {
-        Toast.makeText(this, "Eliminar serie no disponible en API", Toast.LENGTH_SHORT).show();
+        Serie s = listaSeries.get(position);
+        workoutManager.eliminarSerie(s.getIdSerie(), new WorkoutManager.WorkoutCallback<>() {
+            @Override
+            public void onSuccess(Void result) {
+                listaSeries.remove(position);
+                adapter.notifyItemRemoved(position);
+                Toast.makeText(StartWorkoutActivity.this, "Serie eliminada", Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onError(String error) {
+                Toast.makeText(StartWorkoutActivity.this, "Error: " + error, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
-
-
 }

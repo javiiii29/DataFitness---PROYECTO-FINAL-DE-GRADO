@@ -23,6 +23,10 @@ public class CommunityManager {
         this.eventApi = RetrofitClient.getInstance().create(EventoApi.class);
         this.participacionApi = RetrofitClient.getInstance().create(ParticipacionApi.class);
     }
+    public CommunityManager(EventoApi eventApi, ParticipacionApi participacionApi) {
+        this.eventApi = eventApi;
+        this.participacionApi = participacionApi;
+    }
 
     public void obtenerEventos(CommunityCallback<List<Evento>> callback) {
         eventApi.obtenerEventos().enqueue(new Callback<>() {

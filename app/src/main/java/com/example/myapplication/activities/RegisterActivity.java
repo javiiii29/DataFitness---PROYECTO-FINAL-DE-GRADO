@@ -8,6 +8,7 @@ import android.widget.DatePicker;
 import android.widget.Spinner;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -45,7 +46,9 @@ public class RegisterActivity extends AppCompatActivity {
         setupSpinners();
         setupDatePicker();
 
-        btnReg.setOnClickListener(v -> ejecutarRegistro());
+        btnReg.setOnClickListener(v -> {
+            ejecutarRegistro();
+        });
     }
 
     private void initDependencies() {
@@ -139,7 +142,7 @@ public class RegisterActivity extends AppCompatActivity {
 
         userApi.registrar(nuevoUsuario).enqueue(new Callback<>() {
             @Override
-            public void onResponse(Call<Usuario> call, Response<Usuario> response) {
+            public void onResponse(@NonNull Call<Usuario> call, @NonNull Response<Usuario> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     authManager.saveSession(response.body());
                     Toast.makeText(RegisterActivity.this, "Registro completado con éxito", Toast.LENGTH_SHORT).show();
@@ -153,7 +156,7 @@ public class RegisterActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onFailure(Call<Usuario> call, Throwable t) {
+            public void onFailure(@NonNull Call<Usuario> call, @NonNull Throwable t) {
                 Toast.makeText(RegisterActivity.this, "Error de red: " + t.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });

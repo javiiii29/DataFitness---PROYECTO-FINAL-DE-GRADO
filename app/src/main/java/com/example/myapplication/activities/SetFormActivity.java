@@ -50,7 +50,11 @@ public class SetFormActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
-        btnAdd.setOnClickListener(v -> guardarSerie());
+        btnAdd.setOnClickListener(v -> {
+            guardarSerie();
+        });
+
+
         btnBack.setOnClickListener(v -> {
             finish();
             overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
@@ -68,7 +72,7 @@ public class SetFormActivity extends AppCompatActivity {
             nuevaSerie.setTiempo(Objects.requireNonNull(etTime.getText()).toString());
             nuevaSerie.setRecuperacion(Objects.requireNonNull(etRecovery.getText()).toString());
 
-            workoutManager.añadirSerie(nuevaSerie, new WorkoutManager.WorkoutCallback<SerieResponse>() {
+            workoutManager.añadirSerie(nuevaSerie, new WorkoutManager.WorkoutCallback<>() {
                 @Override
                 public void onSuccess(SerieResponse result) {
                     Toast.makeText(SetFormActivity.this, "Serie añadida correctamente", Toast.LENGTH_SHORT).show();

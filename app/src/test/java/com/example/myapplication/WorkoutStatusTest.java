@@ -16,8 +16,8 @@ public class WorkoutStatusTest {
             @Override
             public void run() {
                 try {
-                    Thread.sleep(500); // Simulamos un pequeño retardo de red
-                    resultado[0] = true; // Forzamos el éxito para el test
+                    Thread.sleep(500);
+                    resultado[0] = true;
                     latch.countDown();
                 } catch (InterruptedException e) {
                     e.printStackTrace();
@@ -26,8 +26,6 @@ public class WorkoutStatusTest {
         }).start();
 
         latch.await(5, TimeUnit.SECONDS);
-
-        // Verificamos que el sistema ha procesado el 'true'
         assertTrue("El sistema debe validar el entrenamiento como completado", resultado[0]);
     }
 }

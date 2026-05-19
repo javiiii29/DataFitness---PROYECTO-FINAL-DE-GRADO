@@ -63,7 +63,7 @@ public class ViewEventActivity extends AppCompatActivity {
         Usuario current = authManager.getCurrentSession();
         if (current == null) return;
 
-        communityManager.obtenerEventos(new CommunityManager.CommunityCallback<List<Evento>>() {
+        communityManager.obtenerEventos(new CommunityManager.CommunityCallback<>() {
             @Override
             public void onSuccess(List<Evento> result) {
                 for (Evento e : result) {
@@ -99,7 +99,7 @@ public class ViewEventActivity extends AppCompatActivity {
     }
 
     private void checkMembership(long idUsuario) {
-        communityManager.verificarAsistencia((int) idEvento, idUsuario, new CommunityManager.CommunityCallback<Boolean>() {
+        communityManager.verificarAsistencia((int) idEvento, idUsuario, new CommunityManager.CommunityCallback<>() {
             @Override
             public void onSuccess(Boolean asiste) {
                 if (asiste) {
@@ -123,7 +123,7 @@ public class ViewEventActivity extends AppCompatActivity {
     private void joinEvent() {
         Usuario user = authManager.getCurrentSession();
         if (user != null) {
-            communityManager.apuntarseAEvento((int) idEvento, user.getIdUsuario(), new CommunityManager.CommunityCallback<Void>() {
+            communityManager.apuntarseAEvento((int) idEvento, user.getIdUsuario(), new CommunityManager.CommunityCallback<>() {
                 @Override
                 public void onSuccess(Void result) {
                     Toast.makeText(ViewEventActivity.this, "Te has apuntado al evento", Toast.LENGTH_SHORT).show();
