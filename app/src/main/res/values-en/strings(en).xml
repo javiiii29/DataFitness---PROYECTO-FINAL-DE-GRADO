@@ -76,4 +76,14 @@
     <string name="domingo">S</string>
 
     <string name="semanalActivity">Weekly activity</string>
+
+    <string name="workoutProfile">%1$d workouts</string>
+    <string name="eventsProfile">%1$d created events</string>
+    <string name="eventsError">0 created events</string>
+
+    <string name="AlreadyApuntadoEvento">ALREADY JOINED</string>
+    <string name="apuntarseEvent">JOIN EVENT</string>
+
+    <string name="yourEvento">YOUR EVENT (ORGANIZER)</string>
+    <string name="personasEvent">%1$d person/people joined</string>
 </resources>

@@ -77,5 +77,14 @@
 
     <string name="semanalActivity">Actividad semanal</string>
 
+    <string name="workoutProfile">%1$d entrenamientos</string>
+    <string name="eventsProfile">%1$d eventos creados</string>
+    <string name="eventsError">0 eventos creados</string>
+
+    <string name="AlreadyApuntadoEvento">YA ESTÁS APUNTADO</string>
+    <string name="apuntarseEvent">APUNTARSE AL EVENTO</string>
+
+    <string name="yourEvento">TU EVENTO (ORGANIZADOR)</string>
+    <string name="personasEvent">%1$d persona/as apuntadas</string>
     
 </resources>

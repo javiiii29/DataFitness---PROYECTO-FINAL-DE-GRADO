@@ -77,7 +77,7 @@ public class ProfileActivity extends AppCompatActivity implements WorkoutListene
             workoutManager.obtenerEntrenamientos(u.getIdUsuario(), new WorkoutManager.WorkoutCallback<List<Entrenamiento>>() {
                 @Override
                 public void onSuccess(List<Entrenamiento> entrenamientos) {
-                    tvTotalWorkouts.setText(entrenamientos.size() + " entrenamientos");
+                    tvTotalWorkouts.setText(getString(R.string.workoutProfile, entrenamientos.size()));
 
                     List<Entrenamiento> ultimosCinco = entrenamientos.size() > 5
                             ? entrenamientos.subList(0, 5)
@@ -102,12 +102,12 @@ public class ProfileActivity extends AppCompatActivity implements WorkoutListene
                             contadorPropio++;
                         }
                     }
-                    tvTotalEvents.setText(contadorPropio + " eventos creados");
+                    tvTotalEvents.setText(getString(R.string.eventsProfile, contadorPropio));
                 }
 
                 @Override
                 public void onError(String error) {
-                    tvTotalEvents.setText("0 eventos creados");
+                    tvTotalEvents.setText(getString(R.string.eventsError));
                 }
             });
         }

@@ -86,12 +86,12 @@ public class ViewEventActivity extends AppCompatActivity {
         tvFecha.setText(e.getFecha());
         tvHora.setText(e.getHora());
         tvLocalizacion.setText(e.getZona());
-        tvMaxPart.setText(e.getMaxParticipantes() + " personas");
+        tvMaxPart.setText(getString(R.string.personasEvent, e.getMaxParticipantes()));
         tvDescExt.setText(e.getDescripcion());
 
         if (e.getIdUsuario() == current.getIdUsuario().longValue()) {
             btnJoin.setEnabled(false);
-            btnJoin.setText("TU EVENTO (ORGANIZADOR)");
+            btnJoin.setText(getString(R.string.yourEvento));
             btnJoin.setBackgroundColor(Color.LTGRAY);
         } else {
             checkMembership(current.getIdUsuario());
@@ -104,11 +104,11 @@ public class ViewEventActivity extends AppCompatActivity {
             public void onSuccess(Boolean asiste) {
                 if (asiste) {
                     btnJoin.setEnabled(false);
-                    btnJoin.setText("YA ESTÁS APUNTADO");
+                    btnJoin.setText(getString(R.string.AlreadyApuntadoEvento));
                     btnJoin.setBackgroundColor(Color.GRAY);
                 } else {
                     btnJoin.setEnabled(true);
-                    btnJoin.setText("APUNTARSE AL EVENTO");
+                    btnJoin.setText(getString(R.string.apuntarseEvent));
                     btnJoin.setBackgroundColor(getResources().getColor(R.color.black, getTheme()));
                 }
             }

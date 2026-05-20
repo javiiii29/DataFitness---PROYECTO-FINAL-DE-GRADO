@@ -1,8 +1,9 @@
-package com.example.myapplication.manager;
+package com.example.myapplication;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
+import com.example.myapplication.manager.CommunityManager;
 import com.example.myapplication.models.AsistenciaResponse;
 import com.example.myapplication.models.Evento;
 import com.example.myapplication.network.EventoApi;
