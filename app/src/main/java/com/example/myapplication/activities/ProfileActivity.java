@@ -6,6 +6,8 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -58,13 +60,34 @@ public class ProfileActivity extends AppCompatActivity implements WorkoutListene
     private void setupLogout() {
         MaterialButton btnLogout = findViewById(R.id.btnLogout);
         btnLogout.setOnClickListener(v -> {
+            AlertDialog dialog = getAlertDialog();
+            dialog.show();
+
+
+        });
+    }
+
+    @NonNull
+    private AlertDialog getAlertDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(getString(R.string.cerrerarLaSesion));
+        builder.setMessage(getString(R.string.preguntarCerrarSesion));
+
+        builder.setPositiveButton(getString(R.string.cierraAlSalir), (dialog, which) -> {
             auth.logout();
             Intent intent = new Intent(this, LoginActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
             finish();
+            Toast.makeText(this, "Cerrión sesiada", Toast.LENGTH_SHORT).show();
         });
+
+        builder.setNegativeButton(getString(R.string.seQueda), (dialog, which) -> {
+            dialog.dismiss();
+        });
+
+        return builder.create();
     }
 
     private void load() {

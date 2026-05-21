@@ -86,5 +86,10 @@
 
     <string name="yourEvento">TU EVENTO (ORGANIZADOR)</string>
     <string name="personasEvent">%1$d persona/as apuntadas</string>
+
+    <string name="cerrerarLaSesion">CERRAR SESIÓN</string>
+    <string name="preguntarCerrarSesion">¿Quieres cerrar la sesión?</string>
+    <string name="cierraAlSalir">Sí</string>
+    <string name="seQueda">No</string>
     
 </resources>

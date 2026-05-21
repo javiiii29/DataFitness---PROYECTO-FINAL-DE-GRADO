@@ -23,7 +23,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:layout_marginEnd="20dp"
-        android:text="Cerrar Sesión"
+        android:text="@string/cerrerarLaSesion"
         android:textColor="#E53935"
         app:icon="@android:drawable/ic_lock_power_off"
         app:iconTint="#E53935"

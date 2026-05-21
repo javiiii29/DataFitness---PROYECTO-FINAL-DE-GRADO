@@ -5,7 +5,7 @@
     <string name="PlaceholderEmail">Enter your email</string>
     <string name="PasswordLabel">Password</string>
     <string name="LogInButton">Log In</string>
-    <string name="registerPrompt"><![CDATA[<u>Don\'t have an account? Register </u>]]></string>
+    <string name="registerPrompt"><u>Don\'t have an account? Register</u></string>
 
     <string name="logoContentDescription">Logo</string>
 
@@ -86,4 +86,10 @@
 
     <string name="yourEvento">YOUR EVENT (ORGANIZER)</string>
     <string name="personasEvent">%1$d person/people joined</string>
+
+    <string name="cerrerarLaSesion">LOGOUT</string>
+    <string name="preguntarCerrarSesion">Are you sure you want to log out?</string>
+
+    <string name="cierraAlSalir">Yes</string>
+    <string name="seQueda">No</string>
 </resources>
