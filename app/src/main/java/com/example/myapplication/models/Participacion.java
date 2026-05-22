@@ -9,9 +9,6 @@ public class Participacion {
     @SerializedName("id_usuario")
     private long idUsuario;
 
-    public Participacion() {
-    }
-
     public Participacion(int idEvento, long idUsuario) {
         this.idEvento = idEvento;
         this.idUsuario = idUsuario;
