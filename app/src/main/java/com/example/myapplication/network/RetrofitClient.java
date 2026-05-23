@@ -7,7 +7,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class RetrofitClient {
     private static Retrofit retrofit = null;
-    private static final String BASE_URL = "http://172.20.10.2/datafitness/";
+    private static final String BASE_URL = "http://192.168.1.138/datafitness/";
 
     public static Retrofit getInstance() {
         if (retrofit == null) {
