@@ -1,27 +1,32 @@
 package com.example.myapplication.activities;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.myapplication.activities.DoWorkoutActivity;
 import com.example.myapplication.R;
 import com.example.myapplication.manager.AuthManager;
 import com.example.myapplication.manager.WorkoutManager;
+import com.example.myapplication.models.Entrenamiento;
 import com.example.myapplication.models.Usuario;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.List;
 import java.util.Locale;
 
 public class WorkoutMenuActivity extends AppCompatActivity {
 
-    private MaterialButton btnStartWorkout;
+    private MaterialButton btnStartWorkout, btnReuseWorkout;
     private MaterialCardView cardHistory;
     private ImageView menuHome, menuProfile;
     private TextView tvLunes, tvMartes, tvMiercoles, tvJueves, tvViernes, tvSabado, tvDomingo;
@@ -52,6 +57,7 @@ public class WorkoutMenuActivity extends AppCompatActivity {
 
     private void initViews() {
         btnStartWorkout = findViewById(R.id.btnStartWorkout);
+        btnReuseWorkout = findViewById(R.id.btnReuseWorkout);
         cardHistory = findViewById(R.id.carHistory);
         menuHome = findViewById(R.id.menuHome);
         menuProfile = findViewById(R.id.menuProfile);
@@ -132,6 +138,42 @@ public class WorkoutMenuActivity extends AppCompatActivity {
             Intent intent = new Intent(this, StartWorkoutActivity.class);
             startActivity(intent);
             overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+        });
+
+        btnReuseWorkout.setOnClickListener(v -> {
+            Usuario user = authManager.getCurrentSession();
+            if (user == null) return;
+
+            workoutManager.obtenerEntrenamientos(user.getIdUsuario(), new WorkoutManager.WorkoutCallback<List<Entrenamiento>>() {
+                @Override
+                public void onSuccess(List<Entrenamiento> entrenamientos) {
+                    if (entrenamientos != null && !entrenamientos.isEmpty()) {
+                        String[] nombres = new String[entrenamientos.size()];
+                        for (int i = 0; i < entrenamientos.size(); i++) {
+                            Entrenamiento e = entrenamientos.get(i);
+                            nombres[i] = e.getNombre() != null ? e.getNombre() : "Entrenamiento " + e.getFecha();
+                        }
+
+                        AlertDialog.Builder builder = new AlertDialog.Builder(WorkoutMenuActivity.this);
+                        builder.setTitle("Selecciona un entrenamiento");
+                        builder.setItems(nombres, (dialog, which) -> {
+                            Entrenamiento seleccionado = entrenamientos.get(which);
+                            Intent intent = new Intent(WorkoutMenuActivity.this, DoWorkoutActivity.class);
+                            intent.putExtra("ID_ENTRENAMIENTO_BASE", seleccionado.getIdEntrenamiento());
+                            startActivity(intent);
+                            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+                        });
+                        builder.show();
+                    } else {
+                        Toast.makeText(WorkoutMenuActivity.this, "No tienes entrenamientos para reutilizar", Toast.LENGTH_SHORT).show();
+                    }
+                }
+
+                @Override
+                public void onError(String error) {
+                    Toast.makeText(WorkoutMenuActivity.this, "Error al cargar: " + error, Toast.LENGTH_SHORT).show();
+                }
+            });
         });
 
         cardHistory.setOnClickListener(v -> {

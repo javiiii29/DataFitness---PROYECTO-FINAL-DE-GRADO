@@ -37,7 +37,7 @@ public class WorkoutAdapter extends RecyclerView.Adapter<WorkoutViewHolder> {
         int segundos = e.getTiempoTotal() % 60;
         String tiempoFormateado = String.format("%02d:%02d", minutos, segundos);
 
-        holder.tvTitle.setText(e.getFecha());
+        holder.tvTitle.setText(e.getNombre());
         holder.tvDescription.setText(e.getComentarios());
         holder.tvSeries.setText(e.getNumSeries() + " series");
         holder.tvTime.setText(tiempoFormateado);

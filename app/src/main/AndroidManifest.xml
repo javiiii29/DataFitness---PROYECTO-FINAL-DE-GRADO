@@ -74,6 +74,10 @@
 
         </activity>
 
+        <activity android:name=".activities.DoWorkoutActivity"
+            android:exported="true">
+
+        </activity>
     </application>
 
 </manifest>

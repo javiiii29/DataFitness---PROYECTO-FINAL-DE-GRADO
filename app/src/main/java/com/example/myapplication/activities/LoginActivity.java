@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.myapplication.R;
@@ -74,7 +75,7 @@ public class LoginActivity extends AppCompatActivity {
 
         userApi.login(email, password).enqueue(new Callback<Usuario>() {
             @Override
-            public void onResponse(Call<Usuario> call, Response<Usuario> response) {
+            public void onResponse(@NonNull Call<Usuario> call, @NonNull Response<Usuario> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     authManager.saveSession(response.body());
                     Toast.makeText(LoginActivity.this, "Bienvenido " + response.body().getNombre(), Toast.LENGTH_SHORT).show();
@@ -85,14 +86,14 @@ public class LoginActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onFailure(Call<Usuario> call, Throwable t) {
+            public void onFailure(@NonNull Call<Usuario> call, @NonNull Throwable t) {
                 Toast.makeText(LoginActivity.this, "Error de conexión: " + t.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
     }
 
     private void navigateToHome() {
-        startActivity(new Intent(this, EventsActivity.class));
+        startActivity(new Intent(this, WorkoutMenuActivity.class));
         overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
         finish();
     }

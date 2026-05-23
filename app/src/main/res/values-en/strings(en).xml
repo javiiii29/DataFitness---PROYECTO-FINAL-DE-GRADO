@@ -27,6 +27,7 @@
     <string name="dayYearHint">YYYY</string>
 
     <string name="startWorkoutBtn">START WORKOUT</string>
+    <string name="crearWorkout">CREATE WORKOUT</string>
     <string name="workHistory">Training history</string>
     <string name="workHistoryExplanation">Look here at the history of your last workouts</string>
     <string name="graphicsTitle">Graphs of your workouts</string>

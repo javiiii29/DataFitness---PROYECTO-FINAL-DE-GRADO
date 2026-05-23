@@ -146,7 +146,7 @@ public class RegisterActivity extends AppCompatActivity {
                 if (response.isSuccessful() && response.body() != null) {
                     authManager.saveSession(response.body());
                     Toast.makeText(RegisterActivity.this, "Registro completado con éxito", Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(RegisterActivity.this, EventsActivity.class);
+                    Intent intent = new Intent(RegisterActivity.this, WorkoutMenuActivity.class);
                     startActivity(intent);
                     overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
                     finish();
