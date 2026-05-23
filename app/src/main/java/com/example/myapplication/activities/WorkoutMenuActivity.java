@@ -5,7 +5,6 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -81,11 +80,19 @@ public class WorkoutMenuActivity extends AppCompatActivity {
             int dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK);
             TextView tvDia = getTextViewDia(dayOfWeek);
 
+            if (tvDia != null) {
+                tvDia.setBackgroundColor(Color.parseColor("#E57373"));
+            }
+
             workoutManager.verificarHoy(user.getIdUsuario(), fechaDia, new WorkoutManager.WorkoutCallback<Boolean>() {
                 @Override
                 public void onSuccess(Boolean entrenado) {
-                    if (entrenado && tvDia != null) {
-                        tvDia.setBackgroundColor(Color.parseColor("#81C784"));
+                    if (tvDia != null) {
+                        if (entrenado) {
+                            tvDia.setBackgroundColor(Color.parseColor("#81C784"));
+                        } else {
+                            tvDia.setBackgroundColor(Color.parseColor("#E57373"));
+                        }
                     }
                 }
 

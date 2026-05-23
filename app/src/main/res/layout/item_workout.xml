@@ -9,12 +9,10 @@
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:focusable="true"
         android:id="@+id/workoutItem"
         app:cardCornerRadius="10dp"
         app:cardElevation="10dp"
         app:cardBackgroundColor="@color/white"
-        android:clickable="true"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">

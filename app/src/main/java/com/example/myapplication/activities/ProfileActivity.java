@@ -80,7 +80,7 @@ public class ProfileActivity extends AppCompatActivity implements WorkoutListene
             startActivity(intent);
             overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
             finish();
-            Toast.makeText(this, "Cerrión sesiada", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Sesión cerrada", Toast.LENGTH_SHORT).show();
         });
 
         builder.setNegativeButton(getString(R.string.seQueda), (dialog, which) -> {
@@ -159,7 +159,7 @@ public class ProfileActivity extends AppCompatActivity implements WorkoutListene
             overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
             finish();
         });
-        
+
         btnProfile.setOnClickListener(v -> load());
     }
 }
