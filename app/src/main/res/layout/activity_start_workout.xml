@@ -91,7 +91,7 @@
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="60dp"
-
+                    android:layout_marginEnd="5dp"
                     android:backgroundTint="#353535"
                     android:text="@string/setRegisterBtn"
                     android:textSize="16sp"
@@ -102,6 +102,7 @@
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="60dp"
+                    android:layout_marginStart="5dp"
                     android:backgroundTint="#353535"
                     android:text="@string/reutiliseSet"
                     android:textSize="16sp"
