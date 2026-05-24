@@ -151,7 +151,11 @@ public class WorkoutMenuActivity extends AppCompatActivity {
                         String[] nombres = new String[entrenamientos.size()];
                         for (int i = 0; i < entrenamientos.size(); i++) {
                             Entrenamiento e = entrenamientos.get(i);
-                            nombres[i] = e.getNombre() != null ? e.getNombre() : "Entrenamiento " + e.getFecha();
+                            if (e.getNombre() != null) {
+                                nombres[i] = e.getNombre();
+                            } else {
+                                nombres[i] = "Entrenamiento " + e.getFecha();
+                            }
                         }
 
                         AlertDialog.Builder builder = new AlertDialog.Builder(WorkoutMenuActivity.this);

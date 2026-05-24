@@ -102,10 +102,13 @@ public class ProfileActivity extends AppCompatActivity implements WorkoutListene
                 public void onSuccess(List<Entrenamiento> entrenamientos) {
                     tvTotalWorkouts.setText(getString(R.string.workoutProfile, entrenamientos.size()));
 
-                    List<Entrenamiento> ultimosCinco = entrenamientos.size() > 5
-                            ? entrenamientos.subList(0, 5)
-                            : entrenamientos;
+                    List<Entrenamiento> ultimosCinco;
 
+                    if (entrenamientos.size() > 5) {
+                        ultimosCinco = entrenamientos.subList(0, 5);
+                    } else {
+                        ultimosCinco = entrenamientos;
+                    }
                     WorkoutAdapter adapter = new WorkoutAdapter(ultimosCinco, ProfileActivity.this);
                     rv.setAdapter(adapter);
                 }

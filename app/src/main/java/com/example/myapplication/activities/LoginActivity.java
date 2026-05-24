@@ -65,8 +65,15 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void login() {
-        String email = etEmail.getText() != null ? etEmail.getText().toString().trim() : "";
-        String password = etPassword.getText() != null ? etPassword.getText().toString().trim() : "";
+        String email = "";
+        if (etEmail.getText() != null) {
+            email = etEmail.getText().toString().trim();
+        }
+
+        String password = "";
+        if (etPassword.getText() != null) {
+            password = etPassword.getText().toString().trim();
+        }
 
         if (email.isEmpty() || password.isEmpty()) {
             Toast.makeText(this, "Rellena todos los campos", Toast.LENGTH_SHORT).show();

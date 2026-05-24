@@ -76,7 +76,6 @@ public class EventsActivity extends AppCompatActivity implements EventListener {
             @Override
             public void onSuccess(List<Evento> result) {
                 listaEventos = result;
-                // He quitado el usuarioDao del constructor del adapter porque ya no existe
                 EventoAdapter adapter = new EventoAdapter(listaEventos, EventsActivity.this);
                 rv.setAdapter(adapter);
             }

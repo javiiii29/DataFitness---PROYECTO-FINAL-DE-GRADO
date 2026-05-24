@@ -38,9 +38,26 @@ public class DoWorkoutAdapter extends RecyclerView.Adapter<DoWorkoutViewHolder> 
     public void onBindViewHolder(@NonNull DoWorkoutViewHolder holder, int position) {
         Serie s = listaSeries.get(position);
 
-        String nombre = s.getNombreEjercicio() != null ? s.getNombreEjercicio() : "Ejercicio";
-        String peso = s.getPeso() != null ? String.valueOf(s.getPeso()) : "0";
-        String reps = s.getRepeticiones() != null ? String.valueOf(s.getRepeticiones()) : "0";
+        String nombre;
+        if (s.getNombreEjercicio() != null) {
+            nombre = s.getNombreEjercicio();
+        } else {
+            nombre = "Ejercicio";
+        }
+
+        String peso;
+        if (s.getPeso() != null) {
+            peso = String.valueOf(s.getPeso());
+        } else {
+            peso = "0";
+        }
+
+        String reps;
+        if (s.getRepeticiones() != null) {
+            reps = String.valueOf(s.getRepeticiones());
+        } else {
+            reps = "0";
+        }
 
         holder.tvNombre.setText(nombre);
         holder.tvDatos.setText(peso + " kg x " + reps + " reps");
